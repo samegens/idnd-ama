@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Me Anything</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    cursor: none;
+  }
+
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<script>
+  const TEXTS = ["Ask Me Anything", "Sebastiaan Megens\ndecember 2026"];
+  const MORPH_SECONDS = 1;
+  const HOLD_SECONDS = 2;
+  const MAX_DELAY = 0.3;
+  const MIN_LOOP = 0.1;
+  const MAX_LOOP = 0.4;
+  const FONT_FAMILY = "system-ui, sans-serif";
+  const COLOR = "#fff";
+
+  const canvas = document.getElementById("stage");
+  const context = canvas.getContext("2d");
+
+  let transitions = [];
+  let dotSize = 2;
+
+  function fontSize() {
+    return Math.min(innerWidth * 0.09, innerHeight * 0.18);
+  }
+
+  function drawText(target, text) {
+    const size = fontSize();
+    const lines = text.split("\n");
+    const lineHeight = size * 1.1;
+    target.font = `800 ${size}px ${FONT_FAMILY}`;
+    target.textAlign = "center";
+    target.textBaseline = "middle";
+    target.fillStyle = COLOR;
+    lines.forEach((line, i) => {
+      const offset = (i - (lines.length - 1) / 2) * lineHeight;
+      target.fillText(line, innerWidth / 2, innerHeight / 2 + offset);
+    });
+  }
+
+  function samplePoints(text, gap) {
+    const scratch = document.createElement("canvas");
+    scratch.width = innerWidth;
+    scratch.height = innerHeight;
+    const scratchContext = scratch.getContext("2d", { willReadFrequently: true });
+    drawText(scratchContext, text);
+    const pixels = scratchContext.getImageData(0, 0, innerWidth, innerHeight).data;
+    const points = [];
+    const half = Math.floor(gap / 2);
+    for (let y = 0; y + half < innerHeight; y += gap) {
+      for (let x = 0; x + half < innerWidth; x += gap) {
+        if (pixels[((y + half) * innerWidth + x + half) * 4 + 3] > 128) points.push({ x, y });
+      }
+    }
+    return points;
+  }
+
+  function padTo(points, count) {
+    const padded = points.slice();
+    while (padded.length < count) {
+      padded.push(points[Math.floor(Math.random() * points.length)]);
+    }
+    return padded;
+  }
+
+  function byX(a, b) {
+    return a.x - b.x;
+  }
+
+  function createTransition(fromPoints, toPoints) {
+    const count = Math.max(fromPoints.length, toPoints.length);
+    const from = padTo(fromPoints, count).sort(byX);
+    const to = padTo(toPoints, count).sort(byX);
+    return from.map((start, i) => ({
+      start,
+      end: to[i],
+      delay: Math.random() * MAX_DELAY,
+      loop: createLoop(),
+    }));
+  }
+
+  function createLoop() {
+    return {
+      radius: fontSize() * (MIN_LOOP + Math.random() * (MAX_LOOP - MIN_LOOP)),
+      phase: Math.random() * 2 * Math.PI,
+      direction: Math.random() < 0.5 ? 1 : -1,
+    };
+  }
+
+  function setup() {
+    const ratio = devicePixelRatio || 1;
+    canvas.width = innerWidth * ratio;
+    canvas.height = innerHeight * ratio;
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    dotSize = Math.max(2, Math.round(fontSize() / 40));
+    const pointSets = TEXTS.map((text) => samplePoints(text, dotSize));
+    transitions = pointSets.map((points, i) =>
+      createTransition(points, pointSets[(i + 1) % pointSets.length]));
+  }
+
+  function easeInOut(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function particleProgress(progress, delay) {
+    return easeInOut(Math.min(Math.max((progress - delay) / (1 - MAX_DELAY), 0), 1));
+  }
+
+  function drawParticles(transition, progress) {
+    context.clearRect(0, 0, innerWidth, innerHeight);
+    context.fillStyle = COLOR;
+    for (const { start, end, delay, loop } of transition) {
+      const t = particleProgress(progress, delay);
+      const offset = loopOffset(loop, t);
+      const x = start.x + (end.x - start.x) * t + offset.x;
+      const y = start.y + (end.y - start.y) * t + offset.y;
+      context.fillRect(x, y, dotSize, dotSize);
+    }
+  }
+
+  // One full circle on top of the straight path; the offset is zero at both ends, so dots still land on the letters.
+  function loopOffset({ radius, phase, direction }, t) {
+    const angle = phase + direction * 2 * Math.PI * t;
+    return {
+      x: radius * (Math.cos(angle) - Math.cos(phase)),
+      y: radius * (Math.sin(angle) - Math.sin(phase)),
+    };
+  }
+
+  function animate(now) {
+    const cycleSeconds = HOLD_SECONDS + MORPH_SECONDS;
+    const elapsed = now / 1000;
+    const index = Math.floor(elapsed / cycleSeconds) % transitions.length;
+    const timeInCycle = elapsed % cycleSeconds;
+    const progress = Math.max(0, (timeInCycle - HOLD_SECONDS) / MORPH_SECONDS);
+    drawParticles(transitions[index], progress);
+    requestAnimationFrame(animate);
+  }
+
+  addEventListener("resize", setup);
+  document.addEventListener("click", () => document.documentElement.requestFullscreen());
+  document.fonts.ready.then(() => {
+    setup();
+    requestAnimationFrame(animate);
+  });
+</script>
+</body>
+</html>
