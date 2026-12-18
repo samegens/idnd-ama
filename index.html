@@ -18,10 +18,72 @@
     width: 100vw;
     height: 100vh;
   }
+
+  .slide {
+    display: none;
+    height: 100%;
+  }
+
+  .slide.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .code {
+    margin: 0;
+    color: #eee;
+    font-family: ui-monospace, "DejaVu Sans Mono", monospace;
+    font-size: min(2vw, 3.5vh);
+    line-height: 1.4;
+  }
+
+  .keyword { color: #c792ea; }
+  .type { color: #82aaff; }
+  .function { color: #ffcb6b; }
+  .string { color: #c3e88d; }
 </style>
 </head>
 <body>
-<canvas id="stage"></canvas>
+<section class="slide active">
+  <canvas id="stage"></canvas>
+</section>
+
+<section class="slide">
+<pre class="code"><span class="keyword">void</span> <span class="function">processOrder</span>(<span class="type">Order</span>&amp; order) {
+    <span class="function">validate</span>(order);
+    <span class="function">applyDiscounts</span>(order);
+
+    <span class="type">std::string</span> sql = <span class="string">"INSERT INTO orders (id, name, total) VALUES ("</span>;
+    sql += std::<span class="function">to_string</span>(order.id) + <span class="string">", '"</span>;
+    sql += order.name + <span class="string">"', "</span>;
+    sql += std::<span class="function">to_string</span>(order.total) + <span class="string">")"</span>;
+    <span class="function">sqlite3_exec</span>(db, sql.<span class="function">c_str</span>(), <span class="keyword">nullptr</span>, <span class="keyword">nullptr</span>, <span class="keyword">nullptr</span>);
+
+    <span class="function">sendConfirmation</span>(order);
+}</pre>
+</section>
+
+<section class="slide">
+<pre class="code"><span class="keyword">void</span> <span class="function">processOrder</span>(<span class="type">Order</span>&amp; order) {
+    <span class="function">validate</span>(order);
+    <span class="function">applyDiscounts</span>(order);
+    <span class="function">saveOrder</span>(order);
+    <span class="function">sendConfirmation</span>(order);
+}
+
+<span class="keyword">void</span> <span class="function">saveOrder</span>(<span class="keyword">const</span> <span class="type">Order</span>&amp; order) {
+    <span class="type">sqlite3_stmt</span>* insert;
+    <span class="function">sqlite3_prepare_v2</span>(db,
+        <span class="string">"INSERT INTO orders (id, name, total) VALUES (?, ?, ?)"</span>,
+        -1, &amp;insert, <span class="keyword">nullptr</span>);
+    <span class="function">sqlite3_bind_int</span>(insert, 1, order.id);
+    <span class="function">sqlite3_bind_text</span>(insert, 2, order.name.<span class="function">c_str</span>(), -1, SQLITE_STATIC);
+    <span class="function">sqlite3_bind_double</span>(insert, 3, order.total);
+    <span class="function">sqlite3_step</span>(insert);
+    <span class="function">sqlite3_finalize</span>(insert);
+}</pre>
+</section>
 
 <script>
   const TEXTS = ["Ask Me Anything", "Sebastiaan Megens\ndecember 2026"];
@@ -38,6 +100,7 @@
 
   let transitions = [];
   let dotSize = 2;
+  let frameId = 0;
 
   function fontSize() {
     return Math.min(innerWidth * 0.09, innerHeight * 0.18);
@@ -153,14 +216,47 @@
     const timeInCycle = elapsed % cycleSeconds;
     const progress = Math.max(0, (timeInCycle - HOLD_SECONDS) / MORPH_SECONDS);
     drawParticles(transitions[index], progress);
-    requestAnimationFrame(animate);
+    frameId = requestAnimationFrame(animate);
+  }
+
+  function startIntro() {
+    frameId = requestAnimationFrame(animate);
+  }
+
+  function stopIntro() {
+    cancelAnimationFrame(frameId);
+  }
+
+  const NEXT_KEYS = [" ", "Enter", "ArrowRight"];
+  const PREVIOUS_KEYS = ["ArrowLeft", "Backspace"];
+  const slides = document.querySelectorAll(".slide");
+  let currentSlide = 0;
+
+  function showSlide(index) {
+    const target = Math.min(Math.max(index, 0), slides.length - 1);
+    if (target === currentSlide) return;
+    slides[currentSlide].classList.remove("active");
+    slides[target].classList.add("active");
+    currentSlide = target;
+    if (currentSlide === 0) startIntro(); else stopIntro();
+  }
+
+  function navigate(event) {
+    if (NEXT_KEYS.includes(event.key)) {
+      event.preventDefault();
+      showSlide(currentSlide + 1);
+    } else if (PREVIOUS_KEYS.includes(event.key)) {
+      event.preventDefault();
+      showSlide(currentSlide - 1);
+    }
   }
 
   addEventListener("resize", setup);
+  document.addEventListener("keydown", navigate);
   document.addEventListener("click", () => document.documentElement.requestFullscreen());
   document.fonts.ready.then(() => {
     setup();
-    requestAnimationFrame(animate);
+    startIntro();
   });
 </script>
 </body>
