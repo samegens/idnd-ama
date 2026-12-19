@@ -11,6 +11,7 @@
 - **Slides are sections in the same page.** Only the active one is shown. Space, Enter and right arrow go forward; left arrow and Backspace go back. The intro animation stops while another slide is shown.
 - **Code slide has no title and no highlighted lines.** The audience should spot the two issues themselves: mixed abstraction levels, and a hidden SQL injection (`order.name` is pasted into the query between quotes, without bound parameters). That sets up the question whether securing SQL is this function's responsibility.
 - **Refactored slide shows both functions.** `processOrder` stays at one abstraction level, and `saveOrder` owns the SQL and binds parameters with the same sqlite3 API, so the fix for both issues is visible together. Error handling is left out to keep it on one slide.
-- **Both code slides share one font size**, sized for the longer slide, so switching between them doesn't jump.
+- **Subtle example shows accidental mixing over time.** A clean `processOrder` is followed by the same function after a quick fix: a retry loop added where the mail failure was noticed, instead of in the mail layer where it belongs. There's no corrected slide; the audience works out the proper solution (such as a retrying mailer wrapper) themselves.
+- **All code slides share one font size**, sized for the longest slide, so switching between them doesn't jump.
 - **Syntax colours are written by hand in the HTML.** No highlighting library, so the page keeps working offline.
 - **No automated tests.** It's a single visual animation, so it's checked by eye in the browser.

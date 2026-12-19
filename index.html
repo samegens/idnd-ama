@@ -91,6 +91,27 @@
 }</pre>
 </section>
 
+<section class="slide">
+<pre class="code"><span class="keyword">void</span> <span class="function">processOrder</span>(<span class="type">Order</span>&amp; order) {
+    <span class="function">validate</span>(order);
+    <span class="function">applyDiscounts</span>(order);
+    <span class="function">saveOrder</span>(order);
+    <span class="function">sendConfirmation</span>(order);
+}</pre>
+</section>
+
+<section class="slide">
+<pre class="code"><span class="keyword">void</span> <span class="function">processOrder</span>(<span class="type">Order</span>&amp; order) {
+    <span class="function">validate</span>(order);
+    <span class="function">applyDiscounts</span>(order);
+    <span class="function">saveOrder</span>(order);
+    <span class="keyword">for</span> (<span class="keyword">int</span> attempt = 0; attempt &lt; 3; ++attempt) {
+        <span class="keyword">if</span> (<span class="function">sendConfirmation</span>(order)) <span class="keyword">break</span>;
+        std::this_thread::<span class="function">sleep_for</span>(std::chrono::<span class="function">seconds</span>(1));
+    }
+}</pre>
+</section>
+
 <script>
   const WALK_IN_TEXTS = [
     [line("Sebastiaan Megens")],
