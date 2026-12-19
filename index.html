@@ -14,9 +14,14 @@
   }
 
   canvas {
-    display: block;
+    position: fixed;
+    inset: 0;
     width: 100vw;
     height: 100vh;
+  }
+
+  canvas[hidden] {
+    display: none;
   }
 
   .slide {
@@ -45,9 +50,10 @@
 </style>
 </head>
 <body>
-<section class="slide active">
-  <canvas id="stage"></canvas>
-</section>
+<canvas id="stage"></canvas>
+
+<section class="slide active" data-scene="walk-in"></section>
+<section class="slide" data-scene="title"></section>
 
 <section class="slide">
 <pre class="code"><span class="keyword">void</span> <span class="function">processOrder</span>(<span class="type">Order</span>&amp; order) {
@@ -86,46 +92,60 @@
 </section>
 
 <script>
-  const TEXTS = ["Ask Me Anything", "Sebastiaan Megens\ndecember 2026"];
+  const WALK_IN_TEXTS = [
+    [line("Sebastiaan Megens")],
+    [line("Ask Me Anything")],
+    [line("december 2026")],
+  ];
+  const TITLE_TEXT = [line("Ask Me Anything"), line("Sebastiaan Megens · december 2026", 0.4)];
   const MORPH_SECONDS = 1;
   const HOLD_SECONDS = 2;
   const MAX_DELAY = 0.3;
   const MIN_LOOP = 0.1;
   const MAX_LOOP = 0.4;
+  const LINE_HEIGHT = 1.1;
   const FONT_FAMILY = "system-ui, sans-serif";
   const COLOR = "#fff";
 
   const canvas = document.getElementById("stage");
   const context = canvas.getContext("2d");
 
-  let transitions = [];
+  let walkInTransitions = [];
+  let titlePoints = [];
+  let finale = null;
+  let finaleStart = 0;
   let dotSize = 2;
   let frameId = 0;
+
+  function line(text, scale = 1) {
+    return { text, scale };
+  }
 
   function fontSize() {
     return Math.min(innerWidth * 0.09, innerHeight * 0.18);
   }
 
-  function drawText(target, text) {
-    const size = fontSize();
-    const lines = text.split("\n");
-    const lineHeight = size * 1.1;
-    target.font = `800 ${size}px ${FONT_FAMILY}`;
+  function drawText(target, lines) {
+    const base = fontSize();
+    const totalHeight = lines.reduce((sum, { scale }) => sum + scale * base * LINE_HEIGHT, 0);
+    let top = (innerHeight - totalHeight) / 2;
     target.textAlign = "center";
     target.textBaseline = "middle";
     target.fillStyle = COLOR;
-    lines.forEach((line, i) => {
-      const offset = (i - (lines.length - 1) / 2) * lineHeight;
-      target.fillText(line, innerWidth / 2, innerHeight / 2 + offset);
-    });
+    for (const { text, scale } of lines) {
+      const height = scale * base * LINE_HEIGHT;
+      target.font = `800 ${scale * base}px ${FONT_FAMILY}`;
+      target.fillText(text, innerWidth / 2, top + height / 2);
+      top += height;
+    }
   }
 
-  function samplePoints(text, gap) {
+  function samplePoints(lines, gap) {
     const scratch = document.createElement("canvas");
     scratch.width = innerWidth;
     scratch.height = innerHeight;
     const scratchContext = scratch.getContext("2d", { willReadFrequently: true });
-    drawText(scratchContext, text);
+    drawText(scratchContext, lines);
     const pixels = scratchContext.getImageData(0, 0, innerWidth, innerHeight).data;
     const points = [];
     const half = Math.floor(gap / 2);
@@ -175,9 +195,10 @@
     canvas.height = innerHeight * ratio;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     dotSize = Math.max(2, Math.round(fontSize() / 40));
-    const pointSets = TEXTS.map((text) => samplePoints(text, dotSize));
-    transitions = pointSets.map((points, i) =>
+    const pointSets = WALK_IN_TEXTS.map((lines) => samplePoints(lines, dotSize));
+    walkInTransitions = pointSets.map((points, i) =>
       createTransition(points, pointSets[(i + 1) % pointSets.length]));
+    titlePoints = samplePoints(TITLE_TEXT, dotSize);
   }
 
   function easeInOut(t) {
@@ -186,18 +207,6 @@
 
   function particleProgress(progress, delay) {
     return easeInOut(Math.min(Math.max((progress - delay) / (1 - MAX_DELAY), 0), 1));
-  }
-
-  function drawParticles(transition, progress) {
-    context.clearRect(0, 0, innerWidth, innerHeight);
-    context.fillStyle = COLOR;
-    for (const { start, end, delay, loop } of transition) {
-      const t = particleProgress(progress, delay);
-      const offset = loopOffset(loop, t);
-      const x = start.x + (end.x - start.x) * t + offset.x;
-      const y = start.y + (end.y - start.y) * t + offset.y;
-      context.fillRect(x, y, dotSize, dotSize);
-    }
   }
 
   // One full circle on top of the straight path; the offset is zero at both ends, so dots still land on the letters.
@@ -209,22 +218,61 @@
     };
   }
 
-  function animate(now) {
+  function positionsAt(transition, progress) {
+    return transition.map(({ start, end, delay, loop }) => {
+      const t = particleProgress(progress, delay);
+      const offset = loopOffset(loop, t);
+      return {
+        x: start.x + (end.x - start.x) * t + offset.x,
+        y: start.y + (end.y - start.y) * t + offset.y,
+      };
+    });
+  }
+
+  function drawDots(points) {
+    context.clearRect(0, 0, innerWidth, innerHeight);
+    context.fillStyle = COLOR;
+    for (const { x, y } of points) {
+      context.fillRect(x, y, dotSize, dotSize);
+    }
+  }
+
+  function walkInPositions(now) {
     const cycleSeconds = HOLD_SECONDS + MORPH_SECONDS;
     const elapsed = now / 1000;
-    const index = Math.floor(elapsed / cycleSeconds) % transitions.length;
+    const index = Math.floor(elapsed / cycleSeconds) % walkInTransitions.length;
     const timeInCycle = elapsed % cycleSeconds;
     const progress = Math.max(0, (timeInCycle - HOLD_SECONDS) / MORPH_SECONDS);
-    drawParticles(transitions[index], progress);
-    frameId = requestAnimationFrame(animate);
+    return positionsAt(walkInTransitions[index], progress);
   }
 
-  function startIntro() {
-    frameId = requestAnimationFrame(animate);
+  function animateWalkIn(now) {
+    drawDots(walkInPositions(now));
+    frameId = requestAnimationFrame(animateWalkIn);
   }
 
-  function stopIntro() {
+  function startFinale() {
+    finaleStart = performance.now();
+    finale = createTransition(walkInPositions(finaleStart), titlePoints);
+    frameId = requestAnimationFrame(animateFinale);
+  }
+
+  function animateFinale(now) {
+    const progress = Math.min((now - finaleStart) / 1000 / MORPH_SECONDS, 1);
+    drawDots(positionsAt(finale, progress));
+    if (progress < 1) frameId = requestAnimationFrame(animateFinale);
+  }
+
+  function enterScene(scene, previousScene) {
     cancelAnimationFrame(frameId);
+    canvas.hidden = !scene;
+    if (scene === "walk-in") {
+      frameId = requestAnimationFrame(animateWalkIn);
+    } else if (scene === "title" && previousScene === "walk-in") {
+      startFinale();
+    } else if (scene === "title") {
+      drawDots(titlePoints);
+    }
   }
 
   const NEXT_KEYS = [" ", "Enter", "ArrowRight"];
@@ -232,13 +280,18 @@
   const slides = document.querySelectorAll(".slide");
   let currentSlide = 0;
 
+  function sceneOf(index) {
+    return slides[index].dataset.scene;
+  }
+
   function showSlide(index) {
     const target = Math.min(Math.max(index, 0), slides.length - 1);
     if (target === currentSlide) return;
+    const previousScene = sceneOf(currentSlide);
     slides[currentSlide].classList.remove("active");
     slides[target].classList.add("active");
     currentSlide = target;
-    if (currentSlide === 0) startIntro(); else stopIntro();
+    enterScene(sceneOf(currentSlide), previousScene);
   }
 
   function navigate(event) {
@@ -251,12 +304,17 @@
     }
   }
 
-  addEventListener("resize", setup);
+  function resize() {
+    setup();
+    enterScene(sceneOf(currentSlide));
+  }
+
+  addEventListener("resize", resize);
   document.addEventListener("keydown", navigate);
   document.addEventListener("click", () => document.documentElement.requestFullscreen());
   document.fonts.ready.then(() => {
     setup();
-    startIntro();
+    enterScene(sceneOf(currentSlide));
   });
 </script>
 </body>

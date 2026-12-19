@@ -5,6 +5,9 @@
 - **Dots are paired left to right.** Both dot sets are sorted by x before pairing, so dots travel mostly short distances and the shape flows across instead of scattering.
 - **Each dot loops once on its way.** A full circle is added to the straight path, with random radius, starting angle and direction per dot. The circle's offset is zero at both ends, so dots still land exactly on the letters.
 - **Dots also during the hold.** The text is always drawn as dots, so the blocky look stays consistent; switching to or blending with crisp text looked worse.
+- **Walk-in cycles three single-line phases** (name, "Ask Me Anything", month), so each phase is short and large.
+- **Session start is a final morph into a still title.** The motion marks the start, and the screen stays calm while presenting. The morph starts from wherever the dots are when the key is pressed, so it never jumps. Coming back to the title from a later slide shows it still, without morphing.
+- **Walk-in and title share one canvas.** Each slide section names its scene (`data-scene`), and the canvas is hidden on slides without one.
 - **Slides are sections in the same page.** Only the active one is shown. Space, Enter and right arrow go forward; left arrow and Backspace go back. The intro animation stops while another slide is shown.
 - **Code slide has no title and no highlighted lines.** The audience should spot the two issues themselves: mixed abstraction levels, and a hidden SQL injection (`order.name` is pasted into the query between quotes, without bound parameters). That sets up the question whether securing SQL is this function's responsibility.
 - **Refactored slide shows both functions.** `processOrder` stays at one abstraction level, and `saveOrder` owns the SQL and binds parameters with the same sqlite3 API, so the fix for both issues is visible together. Error handling is left out to keep it on one slide.
