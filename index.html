@@ -56,57 +56,57 @@
 <section class="slide" data-scene="title"></section>
 
 <section class="slide">
-<pre class="code"><span class="keyword">void</span> <span class="function">processOrder</span>(<span class="type">Order</span>&amp; order) {
-    <span class="function">validate</span>(order);
-    <span class="function">applyDiscounts</span>(order);
+<pre class="code"><span class="keyword">void</span> <span class="type">OrderService</span>::<span class="function">process</span>(<span class="type">Order</span>&amp; order) {
+    order.<span class="function">validate</span>();
+    order.<span class="function">applyDiscounts</span>();
 
     <span class="type">std::string</span> sql = <span class="string">"INSERT INTO orders (id, name, total) VALUES ("</span>;
-    sql += std::<span class="function">to_string</span>(order.id) + <span class="string">", '"</span>;
-    sql += order.name + <span class="string">"', "</span>;
-    sql += std::<span class="function">to_string</span>(order.total) + <span class="string">")"</span>;
-    <span class="function">sqlite3_exec</span>(db, sql.<span class="function">c_str</span>(), <span class="keyword">nullptr</span>, <span class="keyword">nullptr</span>, <span class="keyword">nullptr</span>);
+    sql += std::<span class="function">to_string</span>(order.<span class="function">id</span>()) + <span class="string">", &#39;"</span>;
+    sql += order.<span class="function">name</span>() + <span class="string">"&#39;, "</span>;
+    sql += std::<span class="function">to_string</span>(order.<span class="function">total</span>()) + <span class="string">")"</span>;
+    <span class="function">sqlite3_exec</span>(db_, sql.<span class="function">c_str</span>(), <span class="keyword">nullptr</span>, <span class="keyword">nullptr</span>, <span class="keyword">nullptr</span>);
 
-    <span class="function">sendConfirmation</span>(order);
+    notifier_.<span class="function">sendConfirmation</span>(order);
 }</pre>
 </section>
 
 <section class="slide">
-<pre class="code"><span class="keyword">void</span> <span class="function">processOrder</span>(<span class="type">Order</span>&amp; order) {
-    <span class="function">validate</span>(order);
-    <span class="function">applyDiscounts</span>(order);
-    <span class="function">saveOrder</span>(order);
-    <span class="function">sendConfirmation</span>(order);
+<pre class="code"><span class="keyword">void</span> <span class="type">OrderService</span>::<span class="function">process</span>(<span class="type">Order</span>&amp; order) {
+    order.<span class="function">validate</span>();
+    order.<span class="function">applyDiscounts</span>();
+    repository_.<span class="function">save</span>(order);
+    notifier_.<span class="function">sendConfirmation</span>(order);
 }
 
-<span class="keyword">void</span> <span class="function">saveOrder</span>(<span class="keyword">const</span> <span class="type">Order</span>&amp; order) {
+<span class="keyword">void</span> <span class="type">SqliteOrderRepository</span>::<span class="function">save</span>(<span class="keyword">const</span> <span class="type">Order</span>&amp; order) {
     <span class="type">sqlite3_stmt</span>* insert;
-    <span class="function">sqlite3_prepare_v2</span>(db,
+    <span class="function">sqlite3_prepare_v2</span>(db_,
         <span class="string">"INSERT INTO orders (id, name, total) VALUES (?, ?, ?)"</span>,
         -1, &amp;insert, <span class="keyword">nullptr</span>);
-    <span class="function">sqlite3_bind_int</span>(insert, 1, order.id);
-    <span class="function">sqlite3_bind_text</span>(insert, 2, order.name.<span class="function">c_str</span>(), -1, SQLITE_STATIC);
-    <span class="function">sqlite3_bind_double</span>(insert, 3, order.total);
+    <span class="function">sqlite3_bind_int</span>(insert, 1, order.<span class="function">id</span>());
+    <span class="function">sqlite3_bind_text</span>(insert, 2, order.<span class="function">name</span>().<span class="function">c_str</span>(), -1, SQLITE_STATIC);
+    <span class="function">sqlite3_bind_double</span>(insert, 3, order.<span class="function">total</span>());
     <span class="function">sqlite3_step</span>(insert);
     <span class="function">sqlite3_finalize</span>(insert);
 }</pre>
 </section>
 
 <section class="slide">
-<pre class="code"><span class="keyword">void</span> <span class="function">processOrder</span>(<span class="type">Order</span>&amp; order) {
-    <span class="function">validate</span>(order);
-    <span class="function">applyDiscounts</span>(order);
-    <span class="function">saveOrder</span>(order);
-    <span class="function">sendConfirmation</span>(order);
+<pre class="code"><span class="keyword">void</span> <span class="type">OrderService</span>::<span class="function">process</span>(<span class="type">Order</span>&amp; order) {
+    order.<span class="function">validate</span>();
+    order.<span class="function">applyDiscounts</span>();
+    repository_.<span class="function">save</span>(order);
+    notifier_.<span class="function">sendConfirmation</span>(order);
 }</pre>
 </section>
 
 <section class="slide">
-<pre class="code"><span class="keyword">void</span> <span class="function">processOrder</span>(<span class="type">Order</span>&amp; order) {
-    <span class="function">validate</span>(order);
-    <span class="function">applyDiscounts</span>(order);
-    <span class="function">saveOrder</span>(order);
+<pre class="code"><span class="keyword">void</span> <span class="type">OrderService</span>::<span class="function">process</span>(<span class="type">Order</span>&amp; order) {
+    order.<span class="function">validate</span>();
+    order.<span class="function">applyDiscounts</span>();
+    repository_.<span class="function">save</span>(order);
     <span class="keyword">for</span> (<span class="keyword">int</span> attempt = 0; attempt &lt; 3; ++attempt) {
-        <span class="keyword">if</span> (<span class="function">sendConfirmation</span>(order)) <span class="keyword">break</span>;
+        <span class="keyword">if</span> (notifier_.<span class="function">sendConfirmation</span>(order)) <span class="keyword">break</span>;
         std::this_thread::<span class="function">sleep_for</span>(std::chrono::<span class="function">seconds</span>(1));
     }
 }</pre>
