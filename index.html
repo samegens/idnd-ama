@@ -112,6 +112,8 @@
 }</pre>
 </section>
 
+<section class="slide" data-scene="thanks"></section>
+
 <script>
   const WALK_IN_TEXTS = [
     [line("Sebastiaan Megens")],
@@ -119,6 +121,7 @@
     [line("december 2026")],
   ];
   const TITLE_TEXT = [line("Ask Me Anything"), line("Sebastiaan Megens · december 2026", 0.4)];
+  const THANKS_TEXT = [line("THX!", 2.5)];
   const MORPH_SECONDS = 1;
   const HOLD_SECONDS = 2;
   const MAX_DELAY = 0.3;
@@ -127,12 +130,25 @@
   const LINE_HEIGHT = 1.1;
   const FONT_FAMILY = "system-ui, sans-serif";
   const COLOR = "#fff";
+  const LAUNCH_SECONDS = 0.7;
+  const ROCKET_SECONDS = 1.2;
+  const MAX_DRIFT = 0.25;
+  const SPARKS_PER_BURST = 140;
+  const SPARK_SECONDS = 2;
+  const GRAVITY = 0.35;
+  const DRAG = 1.2;
+  const TRAIL = "rgba(0, 0, 0, 0.15)";
 
   const canvas = document.getElementById("stage");
   const context = canvas.getContext("2d");
 
   let walkInTransitions = [];
   let titlePoints = [];
+  let thanksPoints = [];
+  let rockets = [];
+  let sparks = [];
+  let lastFrame = 0;
+  let nextLaunch = 0;
   let finale = null;
   let finaleStart = 0;
   let dotSize = 2;
@@ -220,6 +236,7 @@
     walkInTransitions = pointSets.map((points, i) =>
       createTransition(points, pointSets[(i + 1) % pointSets.length]));
     titlePoints = samplePoints(TITLE_TEXT, dotSize);
+    thanksPoints = samplePoints(THANKS_TEXT, dotSize);
   }
 
   function easeInOut(t) {
@@ -252,10 +269,102 @@
 
   function drawDots(points) {
     context.clearRect(0, 0, innerWidth, innerHeight);
-    context.fillStyle = COLOR;
+    fillDots(points, COLOR);
+  }
+
+  function fillDots(points, color) {
+    context.fillStyle = color;
     for (const { x, y } of points) {
       context.fillRect(x, y, dotSize, dotSize);
     }
+  }
+
+  function launchRocket() {
+    const apexX = innerWidth * (0.1 + Math.random() * 0.8);
+    const apexY = innerHeight * (0.1 + Math.random() * 0.4);
+    const drift = innerWidth * MAX_DRIFT * (2 * Math.random() - 1);
+    const x = Math.min(Math.max(apexX - drift, innerWidth * 0.05), innerWidth * 0.95);
+    const secondsToApex = ROCKET_SECONDS * (0.8 + Math.random() * 0.4);
+    const height = innerHeight - apexY;
+    rockets.push({
+      x,
+      y: innerHeight,
+      vx: (apexX - x) / secondsToApex,
+      vy: (-2 * height) / secondsToApex,
+      gravity: (2 * height) / (secondsToApex * secondsToApex),
+      fuse: secondsToApex * (0.85 + Math.random() * 0.15),
+      hue: Math.random() * 360,
+    });
+  }
+
+  function explode({ x, y, hue }) {
+    for (let i = 0; i < SPARKS_PER_BURST; i++) {
+      const angle = Math.random() * 2 * Math.PI;
+      const speed = innerHeight * (0.15 + Math.random() * 0.45);
+      sparks.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        hue: hue + Math.random() * 40,
+        life: 1,
+      });
+    }
+  }
+
+  function updateRockets(seconds) {
+    for (const rocket of rockets) {
+      rocket.vy += rocket.gravity * seconds;
+      rocket.x += rocket.vx * seconds;
+      rocket.y += rocket.vy * seconds;
+      rocket.fuse -= seconds;
+    }
+    rockets.filter((rocket) => rocket.fuse <= 0).forEach(explode);
+    rockets = rockets.filter((rocket) => rocket.fuse > 0);
+  }
+
+  function updateSparks(seconds) {
+    for (const spark of sparks) {
+      spark.vx -= spark.vx * DRAG * seconds;
+      spark.vy += (GRAVITY * innerHeight - spark.vy * DRAG) * seconds;
+      spark.x += spark.vx * seconds;
+      spark.y += spark.vy * seconds;
+      spark.life -= seconds / SPARK_SECONDS;
+    }
+    sparks = sparks.filter((spark) => spark.life > 0);
+  }
+
+  function drawFireworks() {
+    context.fillStyle = TRAIL;
+    context.fillRect(0, 0, innerWidth, innerHeight);
+    fillDots(rockets, COLOR);
+    for (const spark of sparks) {
+      context.fillStyle = `hsla(${spark.hue}, 100%, 65%, ${spark.life})`;
+      context.fillRect(spark.x, spark.y, dotSize, dotSize);
+    }
+  }
+
+  function startThanks() {
+    rockets = [];
+    sparks = [];
+    lastFrame = performance.now();
+    nextLaunch = lastFrame;
+    context.clearRect(0, 0, innerWidth, innerHeight);
+    frameId = requestAnimationFrame(animateThanks);
+  }
+
+  function animateThanks(now) {
+    const seconds = Math.min((now - lastFrame) / 1000, 0.05);
+    lastFrame = now;
+    if (now >= nextLaunch) {
+      launchRocket();
+      nextLaunch = now + LAUNCH_SECONDS * 1000 * (0.5 + Math.random());
+    }
+    updateRockets(seconds);
+    updateSparks(seconds);
+    drawFireworks();
+    fillDots(thanksPoints, COLOR);
+    frameId = requestAnimationFrame(animateThanks);
   }
 
   function walkInPositions(now) {
@@ -293,6 +402,8 @@
       startFinale();
     } else if (scene === "title") {
       drawDots(titlePoints);
+    } else if (scene === "thanks") {
+      startThanks();
     }
   }
 
