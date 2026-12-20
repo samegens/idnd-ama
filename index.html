@@ -514,14 +514,33 @@
     return slides[index].dataset.scene;
   }
 
+  function clampSlide(index) {
+    return Math.min(Math.max(index, 0), slides.length - 1);
+  }
+
+  function slideFromHash() {
+    const number = parseInt(location.hash.slice(1), 10);
+    return Number.isNaN(number) ? 0 : clampSlide(number - 1);
+  }
+
+  function activate(index) {
+    slides[currentSlide].classList.remove("active");
+    slides[index].classList.add("active");
+    currentSlide = index;
+    history.replaceState(null, "", `#${currentSlide + 1}`);
+  }
+
   function showSlide(index) {
-    const target = Math.min(Math.max(index, 0), slides.length - 1);
+    const target = clampSlide(index);
     if (target === currentSlide) return;
     const previousScene = sceneOf(currentSlide);
-    slides[currentSlide].classList.remove("active");
-    slides[target].classList.add("active");
-    currentSlide = target;
+    activate(target);
     enterScene(sceneOf(currentSlide), previousScene);
+  }
+
+  function startAtHash() {
+    activate(slideFromHash());
+    enterScene(sceneOf(currentSlide));
   }
 
   function navigate(event) {
@@ -540,11 +559,12 @@
   }
 
   addEventListener("resize", resize);
+  addEventListener("hashchange", () => showSlide(slideFromHash()));
   document.addEventListener("keydown", navigate);
   document.addEventListener("click", () => document.documentElement.requestFullscreen());
   document.fonts.ready.then(() => {
     setup();
-    enterScene(sceneOf(currentSlide));
+    startAtHash();
   });
 </script>
 </body>

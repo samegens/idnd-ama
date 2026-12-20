@@ -14,5 +14,6 @@ Every slide has the same Christmas decorations in the corners: holly (top left),
 
 - Open `index.html` in Firefox, click once (or press F11) for full screen.
 - Next slide: Space, Enter or right arrow. Previous: left arrow or Backspace.
+- Go to a slide directly with its number in the URL, e.g. `index.html#4`. The number follows navigation, so a reload stays on the same slide.
 - Texts and timing: the constants at the top of the script in `index.html`.
 - Decisions: [decisions.md](decisions.md)
