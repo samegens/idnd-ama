@@ -35,6 +35,32 @@
     justify-content: center;
   }
 
+  :root {
+    --exit-x: calc(-1 * var(--drift));
+    --enter-x: var(--drift);
+  }
+
+  :root[data-direction="back"] {
+    --exit-x: var(--drift);
+    --enter-x: calc(-1 * var(--drift));
+  }
+
+  ::view-transition-old(root) {
+    animation: var(--transition-duration) ease-out both slide-exit;
+  }
+
+  ::view-transition-new(root) {
+    animation: var(--transition-duration) ease-out both slide-enter;
+  }
+
+  @keyframes slide-exit {
+    to { opacity: 0; transform: translateX(var(--exit-x)); }
+  }
+
+  @keyframes slide-enter {
+    from { opacity: 0; transform: translateX(var(--enter-x)); }
+  }
+
   .code {
     margin: 0;
     color: #eee;
@@ -51,10 +77,10 @@
     pointer-events: none;
   }
 
-  .top-left { top: 0; left: 0; }
-  .top-right { top: 0; right: 0; }
-  .bottom-left { bottom: 0; left: 0; }
-  .bottom-right { bottom: 0; right: 0; }
+  .top-left { top: 0; left: 0; view-transition-name: corner-top-left; }
+  .top-right { top: 0; right: 0; view-transition-name: corner-top-right; }
+  .bottom-left { bottom: 0; left: 0; view-transition-name: corner-bottom-left; }
+  .bottom-right { bottom: 0; right: 0; view-transition-name: corner-bottom-right; }
 
   .symbols {
     position: absolute;
@@ -236,6 +262,8 @@
   const GRAVITY = 0.35;
   const DRAG = 1.2;
   const TRAIL = "rgba(0, 0, 0, 0.15)";
+  const SLIDE_TRANSITION_SECONDS = 0.4;
+  const SLIDE_DRIFT_PX = 50;
 
   const canvas = document.getElementById("stage");
   const context = canvas.getContext("2d");
@@ -530,12 +558,35 @@
     history.replaceState(null, "", `#${currentSlide + 1}`);
   }
 
-  function showSlide(index) {
-    const target = clampSlide(index);
-    if (target === currentSlide) return;
+  function applySlideTransitionSettings() {
+    const style = document.documentElement.style;
+    style.setProperty("--transition-duration", `${SLIDE_TRANSITION_SECONDS}s`);
+    style.setProperty("--drift", `${SLIDE_DRIFT_PX}px`);
+  }
+
+  function changeSlide(target) {
     const previousScene = sceneOf(currentSlide);
     activate(target);
     enterScene(sceneOf(currentSlide), previousScene);
+  }
+
+  function isSessionStart(target) {
+    return sceneOf(currentSlide) === "walk-in" && sceneOf(target) === "title";
+  }
+
+  function transitionToSlide(target) {
+    document.documentElement.dataset.direction = target > currentSlide ? "forward" : "back";
+    document.startViewTransition(() => changeSlide(target));
+  }
+
+  function showSlide(index) {
+    const target = clampSlide(index);
+    if (target === currentSlide) return;
+    if (isSessionStart(target)) {
+      changeSlide(target);
+    } else {
+      transitionToSlide(target);
+    }
   }
 
   function startAtHash() {
@@ -558,6 +609,7 @@
     enterScene(sceneOf(currentSlide));
   }
 
+  applySlideTransitionSettings();
   addEventListener("resize", resize);
   addEventListener("hashchange", () => showSlide(slideFromHash()));
   document.addEventListener("keydown", navigate);
