@@ -43,6 +43,25 @@
     line-height: 1.4;
   }
 
+  .corner {
+    position: fixed;
+    z-index: 1;
+    width: min(9vw, 13vh);
+    height: min(9vw, 13vh);
+    pointer-events: none;
+  }
+
+  .top-left { top: 0; left: 0; }
+  .top-right { top: 0; right: 0; }
+  .bottom-left { bottom: 0; left: 0; }
+  .bottom-right { bottom: 0; right: 0; }
+
+  .symbols {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+
   .keyword { color: #c792ea; }
   .type { color: #82aaff; }
   .function { color: #ffcb6b; }
@@ -51,6 +70,85 @@
 </head>
 <body>
 <canvas id="stage"></canvas>
+
+<svg class="symbols" aria-hidden="true">
+  <defs>
+    <radialGradient id="berry" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="60%" stop-color="#d4202c"/>
+      <stop offset="100%" stop-color="#8a1018"/>
+    </radialGradient>
+    <radialGradient id="bauble-red" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff8a8a"/>
+      <stop offset="60%" stop-color="#d4202c"/>
+      <stop offset="100%" stop-color="#7a0e16"/>
+    </radialGradient>
+    <radialGradient id="bauble-gold" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fff0a8"/>
+      <stop offset="60%" stop-color="#e0b230"/>
+      <stop offset="100%" stop-color="#8a6410"/>
+    </radialGradient>
+    <radialGradient id="bauble-blue" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#9fd4ff"/>
+      <stop offset="60%" stop-color="#2f7fd6"/>
+      <stop offset="100%" stop-color="#123f7a"/>
+    </radialGradient>
+    <symbol id="holly-leaf" viewBox="0 -16 58 32" overflow="visible">
+      <path d="M0,0 Q7,-11 14,-7 Q19,-15 27,-9 Q33,-16 41,-9 Q48,-14 58,0 Q48,14 41,9 Q33,16 27,9 Q19,15 14,7 Q7,11 0,0 Z" fill="#1f8a43" stroke="#0e5526" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M2,0 L54,0" stroke="#0e5526" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="holly" viewBox="0 0 100 100">
+      <use href="#holly-leaf" x="0" y="-16" width="58" height="32" transform="translate(12 12) rotate(15)"/>
+      <use href="#holly-leaf" x="0" y="-16" width="58" height="32" transform="translate(12 12) rotate(75)"/>
+      <circle cx="13" cy="13" r="7" fill="url(#berry)"/>
+      <circle cx="25" cy="10" r="6" fill="url(#berry)"/>
+      <circle cx="10" cy="25" r="6" fill="url(#berry)"/>
+    </symbol>
+    <symbol id="baubles" viewBox="0 0 100 100">
+      <line x1="88" y1="0" x2="88" y2="31" stroke="#c9c9c9" stroke-width="1.2"/>
+      <rect x="85" y="30" width="6" height="5" rx="1" fill="#d8b24a"/>
+      <circle cx="88" cy="44" r="10" fill="url(#bauble-red)"/>
+      <line x1="68" y1="0" x2="68" y2="15" stroke="#c9c9c9" stroke-width="1.2"/>
+      <rect x="65" y="14" width="6" height="5" rx="1" fill="#d8b24a"/>
+      <circle cx="68" cy="26" r="8" fill="url(#bauble-gold)"/>
+      <line x1="50" y1="0" x2="50" y2="5" stroke="#c9c9c9" stroke-width="1.2"/>
+      <rect x="47" y="4" width="6" height="5" rx="1" fill="#d8b24a"/>
+      <circle cx="50" cy="14" r="6" fill="url(#bauble-blue)"/>
+    </symbol>
+    <symbol id="tree" viewBox="0 0 100 100">
+      <rect x="30" y="88" width="10" height="12" fill="#7a4a22"/>
+      <polygon points="35,30 56,56 14,56" fill="#1f8a43"/>
+      <polygon points="35,42 61,73 9,73" fill="#1b7a3b"/>
+      <polygon points="35,57 66,90 4,90" fill="#176b33"/>
+      <circle cx="28" cy="50" r="2.6" fill="#ffd84a"/>
+      <circle cx="42" cy="52" r="2.6" fill="#4ab0ff"/>
+      <circle cx="22" cy="66" r="2.6" fill="#ff4a6b"/>
+      <circle cx="38" cy="68" r="2.6" fill="#ffd84a"/>
+      <circle cx="50" cy="70" r="2.6" fill="#ff4a6b"/>
+      <circle cx="16" cy="84" r="2.6" fill="#4ab0ff"/>
+      <circle cx="30" cy="86" r="2.6" fill="#ff4a6b"/>
+      <circle cx="46" cy="85" r="2.6" fill="#4ab0ff"/>
+      <circle cx="56" cy="87" r="2.6" fill="#ffd84a"/>
+      <polygon points="35.0,18.0 37.2,23.9 43.6,24.2 38.6,28.2 40.3,34.3 35.0,30.8 29.7,34.3 31.4,28.2 26.4,24.2 32.8,23.9" fill="#ffd84a" stroke="#e0a800" stroke-width="1"/>
+    </symbol>
+    <symbol id="presents" viewBox="0 0 100 100">
+      <rect x="20" y="80" width="26" height="20" fill="#1f8a43"/>
+      <rect x="18" y="75" width="30" height="7" fill="#24a050"/>
+      <rect x="30" y="75" width="6" height="25" fill="#f2f2f2"/>
+      <rect x="50" y="62" width="44" height="38" fill="#d4202c"/>
+      <rect x="47" y="54" width="50" height="11" fill="#e8323e"/>
+      <rect x="68" y="54" width="8" height="46" fill="#e0b230"/>
+      <ellipse cx="64" cy="48" rx="9" ry="6" fill="none" stroke="#e0b230" stroke-width="4" transform="rotate(-20 64 48)"/>
+      <ellipse cx="80" cy="48" rx="9" ry="6" fill="none" stroke="#e0b230" stroke-width="4" transform="rotate(20 80 48)"/>
+      <circle cx="72" cy="53" r="4" fill="#e0b230"/>
+    </symbol>
+  </defs>
+</svg>
+
+<svg class="corner top-left" aria-hidden="true"><use href="#holly"/></svg>
+<svg class="corner top-right" aria-hidden="true"><use href="#baubles"/></svg>
+<svg class="corner bottom-left" aria-hidden="true"><use href="#tree"/></svg>
+<svg class="corner bottom-right" aria-hidden="true"><use href="#presents"/></svg>
 
 <section class="slide active" data-scene="walk-in"></section>
 <section class="slide" data-scene="title"></section>

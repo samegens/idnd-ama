@@ -15,5 +15,6 @@
 - **Refactored slide shows both methods.** `OrderService::process` stays at one abstraction level, and `SqliteOrderRepository::save` owns the SQL and binds parameters with the same sqlite3 API, so the fix for both issues is visible together. Error handling is left out to keep it on one slide.
 - **Subtle example shows accidental mixing over time.** A clean `OrderService::process` is followed by the same method after a quick fix: a retry loop added where the mail failure was noticed, instead of in the notifier where it belongs. There's no corrected slide; the audience works out the proper solution (such as a retrying notifier wrapper) themselves.
 - **All code slides share one font size**, sized for the longest slide, so switching between them doesn't jump.
+- **Christmas decorations: a different one in each corner, the same on every slide.** Holly, hanging baubles, a tree and presents, each an inline SVG symbol drawn for its own corner, fixed on top of all slides and ignoring clicks. They stay small (at most 9% of the width or 13% of the height) so it never touches the code on the fullest slide.
 - **Syntax colours are written by hand in the HTML.** No highlighting library, so the page keeps working offline.
 - **No automated tests.** It's a single visual animation, so it's checked by eye in the browser.

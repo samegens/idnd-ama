@@ -10,6 +10,8 @@ Full-screen presentation in one static page (`index.html`):
 6. Same method after a "quick fix": a retry loop with sleep around `notifier_.sendConfirmation`, added because the mail server was flaky. No corrected version: the audience thinks about the proper solution themselves.
 7. Thanks: a big dotted "THX!" with colourful particle fireworks behind it.
 
+Every slide has the same Christmas decorations in the corners: holly (top left), hanging baubles (top right), a tree (bottom left) and presents (bottom right).
+
 - Open `index.html` in Firefox, click once (or press F11) for full screen.
 - Next slide: Space, Enter or right arrow. Previous: left arrow or Backspace.
 - Texts and timing: the constants at the top of the script in `index.html`.
