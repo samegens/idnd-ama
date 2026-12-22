@@ -8,7 +8,8 @@ Full-screen presentation in one static page (`index.html`):
 4. Refactored code slide: `OrderService::process` as four high-level calls on `order`, `repository_` and `notifier_`, plus `SqliteOrderRepository::save` using a prepared statement with bound parameters.
 5. Clean code slide: `OrderService::process` as four high-level calls.
 6. Same method after a "quick fix": a retry loop with sleep around `notifier_.sendConfirmation`, added because the mail server was flaky. No corrected version: the audience thinks about the proper solution themselves.
-7. Thanks: a big dotted "THX!" with colourful particle fireworks behind it.
+7. Questions: a still, dotted "Ask Me Anything" with slow snow falling in front of it and piling up from the bottom, shown while the audience asks other questions.
+8. Thanks: a big dotted "THX!" with colourful particle fireworks behind it.
 
 Slides change with a short crossfade that drifts 50 px in the navigation direction (except walk-in → title, which only morphs); the decorations stay still.
 

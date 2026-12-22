@@ -236,6 +236,7 @@
 }</pre>
 </section>
 
+<section class="slide" data-scene="questions"></section>
 <section class="slide" data-scene="thanks"></section>
 
 <script>
@@ -245,6 +246,7 @@
     [line("december 2026")],
   ];
   const TITLE_TEXT = [line("Ask Me Anything"), line("Sebastiaan Megens · december 2026", 0.4)];
+  const QUESTIONS_TEXT = [line("Ask Me Anything")];
   const THANKS_TEXT = [line("THX!", 2.5)];
   const MORPH_SECONDS = 1;
   const HOLD_SECONDS = 2;
@@ -262,6 +264,12 @@
   const GRAVITY = 0.35;
   const DRAG = 1.2;
   const TRAIL = "rgba(0, 0, 0, 0.15)";
+  const FLAKE_COUNT = 120;
+  const MIN_FALL_SECONDS = 15;
+  const MAX_FALL_SECONDS = 30;
+  const FLAKE_SWAY = 0.015;
+  const SWAYS_PER_FALL = 3;
+  const SNOW_COLOR = "rgba(255, 255, 255, 0.85)";
   const SLIDE_TRANSITION_SECONDS = 0.4;
   const SLIDE_DRIFT_PX = 50;
 
@@ -270,7 +278,10 @@
 
   let walkInTransitions = [];
   let titlePoints = [];
+  let questionsPoints = [];
   let thanksPoints = [];
+  let flakes = [];
+  let pile = [];
   let rockets = [];
   let sparks = [];
   let lastFrame = 0;
@@ -362,6 +373,7 @@
     walkInTransitions = pointSets.map((points, i) =>
       createTransition(points, pointSets[(i + 1) % pointSets.length]));
     titlePoints = samplePoints(TITLE_TEXT, dotSize);
+    questionsPoints = samplePoints(QUESTIONS_TEXT, dotSize);
     thanksPoints = samplePoints(THANKS_TEXT, dotSize);
   }
 
@@ -403,6 +415,94 @@
     for (const { x, y } of points) {
       context.fillRect(x, y, dotSize, dotSize);
     }
+  }
+
+  function secondsSinceLastFrame(now) {
+    const seconds = Math.min((now - lastFrame) / 1000, 0.05);
+    lastFrame = now;
+    return seconds;
+  }
+
+  function createFlake() {
+    const fallSeconds = MIN_FALL_SECONDS + Math.random() * (MAX_FALL_SECONDS - MIN_FALL_SECONDS);
+    return {
+      x: Math.random() * innerWidth,
+      y: -Math.random() * innerHeight,
+      speed: innerHeight / fallSeconds,
+      phase: Math.random() * 2 * Math.PI,
+    };
+  }
+
+  function updateFlakes(seconds) {
+    for (const flake of flakes) {
+      flake.y += flake.speed * seconds;
+      const column = flakePosition(flake).x / dotSize;
+      const previousColumn = flake.column ?? column;
+      flake.column = column;
+      if (flake.y + dotSize >= pileTop(column)) land(flake, lowerColumn(column, previousColumn));
+    }
+  }
+
+  function wrappedColumn(x) {
+    const column = Math.floor(x / dotSize) % pile.length;
+    return column < 0 ? column + pile.length : column;
+  }
+
+  // A flake that sways into the side of a drift lands in the column it came from, never on top of the drift.
+  function lowerColumn(column, otherColumn) {
+    return pile[otherColumn] < pile[column] ? otherColumn : column;
+  }
+
+  function pileTop(column) {
+    return innerHeight - pile[column] * dotSize;
+  }
+
+  function land(flake, column) {
+    const resting = settleColumn(column);
+    pile[resting] = Math.min(pile[resting] + 1, Math.ceil(innerHeight / dotSize));
+    restart(flake);
+  }
+
+  function restart(flake) {
+    flake.x = Math.random() * innerWidth;
+    flake.y = -dotSize;
+    flake.column = undefined;
+  }
+
+  // Sliding down to a clearly lower neighbour keeps the pile from growing thin towers.
+  function settleColumn(column) {
+    const lowerNeighbour = [column - 1, column + 1]
+      .filter((neighbour) => neighbour >= 0 && neighbour < pile.length)
+      .find((neighbour) => pile[neighbour] < pile[column] - 1);
+    return lowerNeighbour === undefined ? column : settleColumn(lowerNeighbour);
+  }
+
+  function drawPile() {
+    context.fillStyle = SNOW_COLOR;
+    pile.forEach((height, column) => {
+      context.fillRect(column * dotSize, pileTop(column), dotSize, height * dotSize);
+    });
+  }
+
+  function flakePosition({ x, y, phase }) {
+    const angle = phase + (y / innerHeight) * SWAYS_PER_FALL * 2 * Math.PI;
+    return { x: wrappedColumn(x + Math.sin(angle) * FLAKE_SWAY * innerWidth) * dotSize, y };
+  }
+
+  function startQuestions() {
+    flakes = Array.from({ length: FLAKE_COUNT }, createFlake);
+    pile = new Array(Math.ceil(innerWidth / dotSize)).fill(0);
+    lastFrame = performance.now();
+    animateQuestions(lastFrame);
+  }
+
+  function animateQuestions(now) {
+    updateFlakes(secondsSinceLastFrame(now));
+    context.clearRect(0, 0, innerWidth, innerHeight);
+    fillDots(questionsPoints, COLOR);
+    fillDots(flakes.map(flakePosition), SNOW_COLOR);
+    drawPile();
+    frameId = requestAnimationFrame(animateQuestions);
   }
 
   function launchRocket() {
@@ -480,8 +580,7 @@
   }
 
   function animateThanks(now) {
-    const seconds = Math.min((now - lastFrame) / 1000, 0.05);
-    lastFrame = now;
+    const seconds = secondsSinceLastFrame(now);
     if (now >= nextLaunch) {
       launchRocket();
       nextLaunch = now + LAUNCH_SECONDS * 1000 * (0.5 + Math.random());
@@ -528,6 +627,8 @@
       startFinale();
     } else if (scene === "title") {
       drawDots(titlePoints);
+    } else if (scene === "questions") {
+      startQuestions();
     } else if (scene === "thanks") {
       startThanks();
     }
