@@ -9,8 +9,9 @@ Full-screen presentation in one static page (`index.html`, with images in `img/`
 5. Clean code slide: `OrderService::process` as four high-level calls.
 6. Same method after a "quick fix": a retry loop with sleep around `notifier_.sendConfirmation`, added because the mail server was flaky. No corrected version: the audience thinks about the proper solution themselves.
 7. YouTube channels: a 4×2 grid of round profile pictures with names (LTT, Jakkuh, Zip Tie Tuning, Jeff Geerling, MangoJelly, Kurzgesagt, Frank Tedesco, CrunchLabs), stored in `img/channels/`.
-8. Questions: a still, dotted "Ask Me Anything" with slow snow falling in front of it and piling up from the bottom, shown while the audience asks other questions.
-9. Thanks: a big dotted "THX!" with colourful particle fireworks behind it.
+8. Continuous Everything: `img/continuous-everything.png` with the DevOps cycle `img/business-devops.png` to its right (both from itpedia.nl).
+9. Questions: a still, dotted "Ask Me Anything" with slow snow falling in front of it and piling up from the bottom, shown while the audience asks other questions.
+10. Thanks: a big dotted "THX!" with colourful particle fireworks behind it.
 
 Slides change with a short crossfade that drifts 50 px in the navigation direction (except walk-in → title, which only morphs); the decorations stay still.
 

@@ -94,6 +94,16 @@
     border-radius: 50%;
   }
 
+  .pictures {
+    display: flex;
+    align-items: center;
+    gap: 4vw;
+  }
+
+  .pictures img {
+    height: min(45vh, 25vw);
+  }
+
   .corner {
     position: fixed;
     z-index: 1;
@@ -272,6 +282,13 @@
   <li class="channel"><img src="img/channels/frank-tedesco.jpg" alt="">Frank Tedesco</li>
   <li class="channel"><img src="img/channels/crunchlabs.jpg" alt="">CrunchLabs</li>
 </ul>
+</section>
+
+<section class="slide">
+<div class="pictures">
+  <img src="img/continuous-everything.png" alt="Continuous Everything">
+  <img src="img/business-devops.png" alt="Business DevOps cycle">
+</div>
 </section>
 
 <section class="slide" data-scene="questions"></section>
