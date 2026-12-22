@@ -69,6 +69,31 @@
     line-height: 1.4;
   }
 
+  .channels {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5vh 5vw;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .channel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2vh;
+    color: #eee;
+    font-family: system-ui, sans-serif;
+    font-size: min(1.8vw, 3vh);
+  }
+
+  .channel img {
+    width: min(14vw, 25vh);
+    height: min(14vw, 25vh);
+    border-radius: 50%;
+  }
+
   .corner {
     position: fixed;
     z-index: 1;
@@ -234,6 +259,19 @@
         std::this_thread::<span class="function">sleep_for</span>(std::chrono::<span class="function">seconds</span>(1));
     }
 }</pre>
+</section>
+
+<section class="slide">
+<ul class="channels">
+  <li class="channel"><img src="img/channels/ltt.jpg" alt="">Linus Tech Tips</li>
+  <li class="channel"><img src="img/channels/jakkuh.jpg" alt="">Jakkuh</li>
+  <li class="channel"><img src="img/channels/zip-tie-tuning.jpg" alt="">Zip Tie Tuning</li>
+  <li class="channel"><img src="img/channels/jeff-geerling.jpg" alt="">Jeff Geerling</li>
+  <li class="channel"><img src="img/channels/mangojelly.jpg" alt="">MangoJelly</li>
+  <li class="channel"><img src="img/channels/kurzgesagt.jpg" alt="">Kurzgesagt</li>
+  <li class="channel"><img src="img/channels/frank-tedesco.jpg" alt="">Frank Tedesco</li>
+  <li class="channel"><img src="img/channels/crunchlabs.jpg" alt="">CrunchLabs</li>
+</ul>
 </section>
 
 <section class="slide" data-scene="questions"></section>

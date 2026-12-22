@@ -1,6 +1,6 @@
 # Decisions
 
-- **Single static HTML file, no build or server.** It opens directly from disk in Firefox, which is all that's needed.
+- **Single static HTML file plus local images, no build or server.** It opens directly from disk in Firefox, which is all that's needed.
 - **Particle morph on a canvas.** Each text is sampled into a grid of dots, and during the morph every dot flies to a spot in the other text. The letters really move, which looks less like a crossfade than blur-based effects do.
 - **Dots are paired left to right.** Both dot sets are sorted by x before pairing, so dots travel mostly short distances and the shape flows across instead of scattering.
 - **Each dot loops once on its way.** A full circle is added to the straight path, with random radius, starting angle and direction per dot. The circle's offset is zero at both ends, so dots still land exactly on the letters.
@@ -18,6 +18,7 @@
 - **Refactored slide shows both methods.** `OrderService::process` stays at one abstraction level, and `SqliteOrderRepository::save` owns the SQL and binds parameters with the same sqlite3 API, so the fix for both issues is visible together. Error handling is left out to keep it on one slide.
 - **Subtle example shows accidental mixing over time.** A clean `OrderService::process` is followed by the same method after a quick fix: a retry loop added where the mail failure was noticed, instead of in the notifier where it belongs. There's no corrected slide; the audience works out the proper solution (such as a retrying notifier wrapper) themselves.
 - **All code slides share one font size**, sized for the longest slide, so switching between them doesn't jump.
+- **YouTube channels slide shows profile pictures, stored locally in `img/channels/`.** A profile picture identifies a channel at a glance, where a video thumbnail would point at one video. The images are 240 px JPEGs next to the page rather than links to YouTube, so the slide also works offline; they stay separate files instead of base64 in `index.html` to keep the page readable. Jakkuh is `@jakkuh_t`, MangoJelly is `@MangoJellySolutions` (FreeCAD) and Frank Tedesco is `@FrankTedescoPiano`.
 - **Christmas decorations: a different one in each corner, the same on every slide.** Holly, hanging baubles, a tree and presents, each an inline SVG symbol drawn for its own corner, fixed on top of all slides and ignoring clicks. They stay small (at most 9% of the width or 13% of the height) so it never touches the code on the fullest slide.
 - **Syntax colours are written by hand in the HTML.** No highlighting library, so the page keeps working offline.
 - **No automated tests.** It's a single visual animation, so it's checked by eye in the browser.

@@ -1,6 +1,6 @@
 # idnd-ama
 
-Full-screen presentation in one static page (`index.html`):
+Full-screen presentation in one static page (`index.html`, with images in `img/`):
 
 1. Walk-in: dotted text cycling "Sebastiaan Megens" → "Ask Me Anything" → "december 2026". Every 3 seconds: hold 2 s, then morph 1 s as looping particles on a canvas.
 2. Title (session start): the dots morph once into a still title, "Ask Me Anything" with "Sebastiaan Megens · december 2026" smaller beneath, and stop.
@@ -8,8 +8,9 @@ Full-screen presentation in one static page (`index.html`):
 4. Refactored code slide: `OrderService::process` as four high-level calls on `order`, `repository_` and `notifier_`, plus `SqliteOrderRepository::save` using a prepared statement with bound parameters.
 5. Clean code slide: `OrderService::process` as four high-level calls.
 6. Same method after a "quick fix": a retry loop with sleep around `notifier_.sendConfirmation`, added because the mail server was flaky. No corrected version: the audience thinks about the proper solution themselves.
-7. Questions: a still, dotted "Ask Me Anything" with slow snow falling in front of it and piling up from the bottom, shown while the audience asks other questions.
-8. Thanks: a big dotted "THX!" with colourful particle fireworks behind it.
+7. YouTube channels: a 4×2 grid of round profile pictures with names (LTT, Jakkuh, Zip Tie Tuning, Jeff Geerling, MangoJelly, Kurzgesagt, Frank Tedesco, CrunchLabs), stored in `img/channels/`.
+8. Questions: a still, dotted "Ask Me Anything" with slow snow falling in front of it and piling up from the bottom, shown while the audience asks other questions.
+9. Thanks: a big dotted "THX!" with colourful particle fireworks behind it.
 
 Slides change with a short crossfade that drifts 50 px in the navigation direction (except walk-in → title, which only morphs); the decorations stay still.
 
