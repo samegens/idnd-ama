@@ -18,8 +18,12 @@ Full-screen presentation in one static page (`index.html`, with images in `img/`
 14. Crash: photo `img/hugenholtzbocht-crash.jpg` of the crashed BMW, without a title, in exactly the same place as the Hugenholtzbocht photo.
 15. MSX: `img/goldstar-msx.jpg` captioned "Goldstar MSX 1" on the left, `img/sony-hitbit-201.jpg` captioned "Sony HitBit 201P MSX 1" on the right.
 16. MSX BASIC: a blue MSX1 screen, drawn in the original MSX font on a canvas, after `list 1370-1480` of a Star Trek play-by-mail game: crunched missile guidance (bearing, seeker noise, limited turn rate, thrust, drag, fuel, proximity blast damage), followed by `Ok`, the cursor and the function key line.
-17. Questions: a still, dotted "Ask Me Anything" with slow snow falling in front of it and piling up from the bottom, shown while the audience asks other questions.
-18. Thanks: a big dotted "THX!" with colourful particle fireworks behind it.
+17. AI-generated applications are already vulnerable: 91% of 200 published apps built with Claude Code and Lovable have a vulnerability (stacked bar), 1,186 vulnerabilities, 65.8% high or critical, and the share of apps per vulnerability type (Deng, Fan & Meng 2026).
+18. Working software is not necessarily secure software: 57% functionally correct versus 11.8% secure for SWE-Agent with Claude 4 Sonnet on SUSVIBES (Zhao et al., ICML 2026).
+19. AI can create a false sense of security: correct and secure solutions with and without an AI assistant per task, and how secure participants with insecure solutions believed their answer was (Perry et al., CCS 2023), ending with the conclusion: human expertise stays in the lead.
+20. If the trend continues: newly published CVEs per year as solid bars, 2017–2025 measured (NVD) and 2026 from FIRST's mid-year projection (~66K), then 2027–2030 as dashed bars with the 2021–2026 growth (+24.6% a year) continued, up to 159K in 2030; below it the Forrester and Kaspersky predictions for 2027 about AI-generated and unreviewed code.
+21. Questions: a still, dotted "Ask Me Anything" with slow snow falling in front of it and piling up from the bottom, shown while the audience asks other questions.
+22. Thanks: a big dotted "THX!" with colourful particle fireworks behind it.
 
 Slides change with a short crossfade that drifts 50 px in the navigation direction (except walk-in → title, which only morphs); the decorations stay still.
 

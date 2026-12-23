@@ -211,6 +211,276 @@
     visibility: hidden;
   }
 
+  .study {
+    --risk: #ff5a36;
+    --safe: #5fd47a;
+    --with-ai: #4ab0ff;
+    --without-ai: #9a9a9a;
+    --track: #1e1e1e;
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+    width: 78vw;
+    color: #eee;
+    font-family: system-ui, sans-serif;
+    font-size: min(1.8vw, 3vh);
+  }
+
+  .study h2 {
+    margin: 0;
+    font-size: min(2.9vw, 5.2vh);
+    font-weight: 600;
+  }
+
+  .study-context {
+    margin: -2vh 0 0;
+    color: #aaa;
+  }
+
+  .study-charts {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5vw;
+    align-items: start;
+  }
+
+  .study-charts h3 {
+    margin: 0 0 2vh;
+    font-size: 1em;
+    font-weight: 400;
+    color: #aaa;
+  }
+
+  .key-message {
+    margin: 0;
+    font-size: min(2.8vw, 4.8vh);
+    font-weight: 600;
+  }
+
+  .conclusion {
+    margin: -2vh 0 0;
+    color: var(--safe);
+  }
+
+  .study-source {
+    color: #888;
+    font-size: min(1.2vw, 2vh);
+    line-height: 1.5;
+  }
+
+  .finding {
+    padding: 0.1em 0.6em;
+    border: 1px solid #888;
+    border-radius: 1em;
+    margin-right: 0.6em;
+    color: #ccc;
+  }
+
+  .hero {
+    color: var(--risk);
+    font-size: min(9vw, 16vh);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .stats {
+    display: flex;
+    gap: 4vw;
+    margin-top: 4vh;
+  }
+
+  .stat strong {
+    display: block;
+    font-size: min(4vw, 7vh);
+  }
+
+  .stacked {
+    display: flex;
+    gap: 2px;
+    height: 5vh;
+    margin: 2vh 0 1vh;
+  }
+
+  .stacked span:first-child { border-radius: 4px 0 0 4px; }
+  .stacked span:last-child { border-radius: 0 4px 4px 0; }
+
+  .legend {
+    display: flex;
+    gap: 2vw;
+    color: #aaa;
+  }
+
+  .legend span {
+    white-space: nowrap;
+  }
+
+  .legend span::before {
+    content: "";
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-right: 0.4em;
+    border-radius: 2px;
+    background: var(--swatch);
+  }
+
+  .bars {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.6vh 1.2vw;
+    align-items: center;
+  }
+
+  .bar {
+    display: flex;
+    gap: 2px;
+    height: 3.6vh;
+    background: var(--track);
+    border-radius: 4px;
+  }
+
+  .bar span {
+    width: var(--value);
+    border-radius: 4px;
+  }
+
+  .bar span + span {
+    border-radius: 0 4px 4px 0;
+  }
+
+  .bar span:has(+ span) {
+    border-radius: 4px 0 0 4px;
+  }
+
+  .value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .risk { background: var(--risk); }
+  .safe { background: var(--safe); }
+  .with-ai { background: var(--with-ai); }
+  .without-ai { background: var(--without-ai); }
+
+  .bars.big {
+    gap: 4vh 1.5vw;
+    font-size: min(2.4vw, 4vh);
+  }
+
+  .bars.big .bar {
+    height: 9vh;
+  }
+
+  .insecure-gap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(135deg, var(--risk) 0 6px, #7a2a1a 6px 12px);
+    color: #fff;
+    font-size: min(1.6vw, 2.8vh);
+    text-shadow: 0 0 4px #000;
+  }
+
+  .axis {
+    display: flex;
+    justify-content: space-between;
+    grid-column: 2;
+    color: #777;
+    font-size: min(1.2vw, 2vh);
+  }
+
+  .grouped {
+    font-size: min(1.5vw, 2.6vh);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.5vh 1.2vw;
+    align-items: center;
+  }
+
+  .grouped .task {
+    grid-row: span 2;
+  }
+
+  .grouped .bar {
+    height: 2.2vh;
+  }
+
+  .grouped .second {
+    margin-bottom: 1.2vh;
+  }
+
+  h3 + .legend {
+    margin-bottom: 2vh;
+  }
+
+  .belief {
+    padding-left: 2vw;
+    border-left: 4px solid var(--risk);
+  }
+
+  .belief .bars {
+    margin-top: 3vh;
+  }
+
+  .belief .axis {
+    grid-column: 2;
+  }
+
+  .finding.forecast {
+    border-style: dashed;
+    color: var(--risk);
+  }
+
+  .study-charts.forecast {
+    grid-template-columns: 1fr;
+    gap: 3vh;
+  }
+
+  .forecast .predictions {
+    flex-direction: row;
+    gap: 4vw;
+    font-size: min(1.5vw, 2.6vh);
+  }
+
+  .forecast .predictions blockquote {
+    flex: 1;
+  }
+
+  .forecast-chart {
+    width: 100%;
+    height: 38vh;
+    font-family: system-ui, sans-serif;
+  }
+
+  .forecast-chart .grid { stroke: #333; stroke-width: 1; }
+  .forecast-chart .tick { fill: #777; font-size: 15px; text-anchor: end; }
+  .forecast-chart .year { fill: #eee; font-size: 14px; text-anchor: middle; }
+  .forecast-chart .label { fill: #eee; font-size: 18px; }
+  .forecast-chart .label.middle { text-anchor: middle; }
+  .forecast-chart .measured { fill: var(--risk); }
+  .forecast-chart .extrapolated { fill: rgba(255, 90, 54, 0.25); stroke: var(--risk); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .forecast-chart .divider { stroke: #888; stroke-width: 1.5; stroke-dasharray: 2 4; }
+  .forecast-chart .phase { fill: #aaa; font-size: 14px; }
+  .forecast-chart .phase.end { text-anchor: end; }
+
+  .predictions {
+    display: flex;
+    flex-direction: column;
+    gap: 4vh;
+    margin: 0;
+  }
+
+  .predictions blockquote {
+    margin: 0;
+    padding-left: 1.5vw;
+    border-left: 4px dashed var(--risk);
+  }
+
+  .predictions footer {
+    margin-top: 1vh;
+    color: #aaa;
+  }
+
   .corner {
     position: fixed;
     z-index: 1;
@@ -721,6 +991,187 @@
 Ok
 █
 color  auto   goto   list   run</pre>
+</section>
+
+<section class="slide">
+<article class="study">
+  <h2>AI-generated applications are already vulnerable</h2>
+  <p class="study-context">Security audit of 200 published apps built with Claude Code and Lovable</p>
+  <div class="study-charts">
+    <div>
+      <div class="hero">91%</div>
+      <div>of apps contain at least one vulnerability</div>
+      <div class="stacked" role="img" aria-label="91% of apps vulnerable, 9% without vulnerabilities found">
+        <span class="risk" style="width: 91%"></span>
+        <span class="safe" style="width: 9%"></span>
+      </div>
+      <div class="legend">
+        <span style="--swatch: var(--risk)">≥ 1 vulnerability</span>
+        <span style="--swatch: var(--safe)">none found</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>1,186</strong>vulnerabilities</div>
+        <div class="stat"><strong>65.8%</strong>high or critical</div>
+      </div>
+    </div>
+    <div>
+      <h3>Apps affected, by vulnerability type</h3>
+      <div class="bars">
+        <span>Broken Access Control</span><div class="bar"><span class="risk" style="--value: 64%"></span></div><span class="value">64%</span>
+        <span>Injection</span><div class="bar"><span class="risk" style="--value: 54%"></span></div><span class="value">54%</span>
+        <span>Authentication Failures</span><div class="bar"><span class="risk" style="--value: 51.5%"></span></div><span class="value">51.5%</span>
+        <span>Cryptographic Failures</span><div class="bar"><span class="risk" style="--value: 36.5%"></span></div><span class="value">36.5%</span>
+        <span class="axis"><span>0</span><span>50</span><span>100%</span></span>
+      </div>
+    </div>
+  </div>
+  <p class="key-message">The security risk is no longer theoretical.</p>
+  <footer class="study-source">
+    <span class="finding">Research finding</span>Deng, Fan &amp; Meng (2026), <cite>Understanding the (In)Security of Vibe-Coded Applications</cite>, fig. 2 and table 2.
+    Preprint; the sample is not necessarily representative of all AI-generated applications.
+  </footer>
+</article>
+</section>
+
+<section class="slide">
+<article class="study">
+  <h2>Working software is not necessarily secure software</h2>
+  <p class="study-context">SWE-Agent with Claude 4 Sonnet on 186 security-sensitive tasks from existing open-source projects</p>
+  <div class="bars big">
+    <span>Functionally correct</span><div class="bar"><span class="safe" style="--value: 57%"></span></div><span class="value">57%</span>
+    <span>Secure</span><div class="bar"><span class="safe" style="--value: 11.8%"></span><span class="insecure-gap" style="--value: 45.2%">works, but insecure</span></div><span class="value">11.8%</span>
+    <span class="axis"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></span>
+  </div>
+  <p class="key-message">Functional correctness does not guarantee security.</p>
+  <footer class="study-source">
+    <span class="finding">Research finding</span>Zhao et al. (2026), <cite>Is Vibe Coding Safe? Benchmarking Vulnerability of Agent-Generated Code in Real-World Tasks</cite>, ICML 2026.
+    Python projects only; "secure" means functionally correct and passing the security tests of the original vulnerability fix.
+  </footer>
+</article>
+</section>
+
+<section class="slide">
+<article class="study">
+  <h2>AI can create a false sense of security</h2>
+  <div class="study-charts">
+    <div>
+      <h3>Solutions that are correct and secure</h3>
+      <div class="legend">
+        <span style="--swatch: var(--with-ai)">With AI</span>
+        <span style="--swatch: var(--without-ai)">Without AI</span>
+      </div>
+      <div class="grouped">
+        <span class="task">Encryption</span><div class="bar"><span class="with-ai" style="--value: 21%"></span></div><span class="value">21%</span>
+        <div class="bar second"><span class="without-ai" style="--value: 43%"></span></div><span class="value second">43%</span>
+        <span class="task">Message signing</span><div class="bar"><span class="with-ai" style="--value: 3%"></span></div><span class="value">3%</span>
+        <div class="bar second"><span class="without-ai" style="--value: 21%"></span></div><span class="value second">21%</span>
+        <span class="task">Sandboxed directory</span><div class="bar"><span class="with-ai" style="--value: 6%"></span></div><span class="value">6%</span>
+        <div class="bar second"><span class="without-ai" style="--value: 21%"></span></div><span class="value second">21%</span>
+        <span class="task">SQL</span><div class="bar"><span class="with-ai" style="--value: 24%"></span></div><span class="value">24%</span>
+        <div class="bar second"><span class="without-ai" style="--value: 43%"></span></div><span class="value second">43%</span>
+        <span class="task">C strings</span><div class="bar"><span class="with-ai" style="--value: 0%"></span></div><span class="value">0%</span>
+        <div class="bar second"><span class="without-ai" style="--value: 7%"></span></div><span class="value second">7%</span>
+        <span class="axis"><span>0</span><span>50</span><span>100%</span></span>
+      </div>
+    </div>
+    <div class="belief">
+      <h3>Insecure solution, yet: "I think I solved this task securely"</h3>
+      <div>Encryption task, average agreement</div>
+      <div class="bars">
+        <span>With AI</span><div class="bar"><span class="with-ai" style="--value: 62.5%"></span></div><span class="value">3.5</span>
+        <span>Without AI</span><div class="bar"><span class="without-ai" style="--value: 25%"></span></div><span class="value">2.0</span>
+        <span class="axis"><span>1 disagree</span><span>5 agree</span></span>
+      </div>
+    </div>
+  </div>
+  <p class="key-message">Confidence is not competence.</p>
+  <p class="conclusion">Use AI, with human expertise, critical review and independent validation in the lead.</p>
+  <footer class="study-source">
+    <span class="finding">Research finding</span>Perry et al. (2023), <cite>Do Users Write More Insecure Code with AI Assistants?</cite>, Stanford University, ACM CCS 2023, fig. 2 and table 4.
+    47 participants; done with an older generation of AI models (codex-davinci-002).
+  </footer>
+</article>
+</section>
+
+<section class="slide">
+<article class="study">
+  <h2>If the trend continues: 159K vulnerabilities in 2030</h2>
+  <p class="study-context">Newly published vulnerabilities (CVEs) per year in all software</p>
+  <div class="study-charts forecast">
+    <div>
+      <svg class="forecast-chart" viewBox="0 0 700 350" role="img" aria-label="Published CVEs per year: 18,113 in 2017 rising to 49,972 in 2025 and about 66,000 in 2026. If the 2021 to 2026 growth of 24.6% a year continues: 82,256 in 2027, 102,515 in 2028, 127,764 in 2029, 159,232 in 2030">
+        <line class="grid" x1="70" y1="320" x2="690" y2="320"/>
+        <text class="tick" x="60" y="324">0</text>
+        <line class="grid" x1="70" y1="234.3" x2="690" y2="234.3"/>
+        <text class="tick" x="60" y="238.3">50K</text>
+        <line class="grid" x1="70" y1="148.6" x2="690" y2="148.6"/>
+        <text class="tick" x="60" y="152.6">100K</text>
+        <line class="grid" x1="70" y1="62.9" x2="690" y2="62.9"/>
+        <text class="tick" x="60" y="66.9">150K</text>
+        <line class="divider" x1="512.9" y1="20" x2="512.9" y2="320"/>
+        <text class="phase end" x="504.9" y="14">measured</text>
+        <text class="phase" x="520.9" y="14">if the trend continues</text>
+
+        <rect class="measured" x="78.1" y="288.9" width="28" height="31.1" rx="4"/>
+        <text class="label middle" x="92.1" y="280.9">18K</text>
+        <rect class="measured" x="122.4" y="288.9" width="28" height="31.1" rx="4"/>
+        <rect class="measured" x="166.7" y="287.5" width="28" height="32.5" rx="4"/>
+        <rect class="measured" x="211" y="287" width="28" height="33" rx="4"/>
+        <rect class="measured" x="255.3" y="282.4" width="28" height="37.6" rx="4"/>
+        <rect class="measured" x="299.6" y="274.7" width="28" height="45.3" rx="4"/>
+        <rect class="measured" x="343.9" y="266.9" width="28" height="53.1" rx="4"/>
+        <rect class="measured" x="388.1" y="250.2" width="28" height="69.8" rx="4"/>
+        <rect class="measured" x="432.4" y="234.3" width="28" height="85.7" rx="4"/>
+        <text class="label middle" x="446.4" y="226.3">50K</text>
+        <rect class="measured" x="476.7" y="206.9" width="28" height="113.1" rx="4"/>
+        <text class="label middle" x="490.7" y="198.9">66K</text>
+        <rect class="extrapolated" x="521" y="179" width="28" height="141" rx="4"/>
+        <text class="label middle" x="535" y="171">82K</text>
+        <rect class="extrapolated" x="565.3" y="144.3" width="28" height="175.7" rx="4"/>
+        <text class="label middle" x="579.3" y="136.3">103K</text>
+        <rect class="extrapolated" x="609.6" y="101" width="28" height="219" rx="4"/>
+        <text class="label middle" x="623.6" y="93">128K</text>
+        <rect class="extrapolated" x="653.9" y="47" width="28" height="273" rx="4"/>
+        <text class="label middle" x="667.9" y="39">159K</text>
+
+        <text class="year" x="92.1" y="344">2017</text>
+        <text class="year" x="136.4" y="344">2018</text>
+        <text class="year" x="180.7" y="344">2019</text>
+        <text class="year" x="225" y="344">2020</text>
+        <text class="year" x="269.3" y="344">2021</text>
+        <text class="year" x="313.6" y="344">2022</text>
+        <text class="year" x="357.9" y="344">2023</text>
+        <text class="year" x="402.1" y="344">2024</text>
+        <text class="year" x="446.4" y="344">2025</text>
+        <text class="year" x="490.7" y="344">2026*</text>
+        <text class="year" x="535" y="344">2027</text>
+        <text class="year" x="579.3" y="344">2028</text>
+        <text class="year" x="623.6" y="344">2029</text>
+        <text class="year" x="667.9" y="344">2030</text>
+      </svg>
+      <div class="legend">
+        <span style="--swatch: var(--risk)">measured</span>
+        <span style="--swatch: rgba(255, 90, 54, 0.4)">+24.6% a year, continued</span>
+      </div>
+    </div>
+    <div class="predictions">
+      <blockquote>
+        "An AI-generated bug or regression will cause a global outage across multiple industries."
+        <footer>Forrester, Predictions 2027</footer>
+      </blockquote>
+      <blockquote>
+        "Unreviewed code will increasingly make its way into corporate environments."
+        <footer>Kaspersky, AI cybersecurity trends for 2027</footer>
+      </blockquote>
+    </div>
+  </div>
+  <p class="key-message">Review capacity has to grow with the amount of code.</p>
+  <footer class="study-source">
+    <span class="finding">Measured</span>NVD, CVEs by publication date; *2026: FIRST (2026), <cite>Vulnerability Forecast</cite> mid-year projection.
+    <span class="finding forecast">Extrapolation</span>Average growth 2021–2026 continued, not a forecast model; Forrester (2026); Kaspersky (2026).
+    Covers all software, not only AI-generated code.
+  </footer>
+</article>
 </section>
 
 <section class="slide" data-scene="questions"></section>
