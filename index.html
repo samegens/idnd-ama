@@ -104,6 +104,25 @@
     height: min(45vh, 25vw);
   }
 
+  .photo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3vh;
+    margin: 0;
+    color: #eee;
+    font-family: system-ui, sans-serif;
+    font-size: min(3vw, 5vh);
+  }
+
+  .photo img {
+    height: 70vh;
+  }
+
+  .caption-space {
+    visibility: hidden;
+  }
+
   .corner {
     position: fixed;
     z-index: 1;
@@ -289,6 +308,20 @@
   <img src="img/continuous-everything.png" alt="Continuous Everything">
   <img src="img/business-devops.png" alt="Business DevOps cycle">
 </div>
+</section>
+
+<section class="slide">
+<figure class="photo">
+  <img src="img/hugenholtzbocht.jpg" alt="Silver BMW drifting through the Hugenholtzbocht at Zandvoort in the rain">
+  <figcaption>Hugenholtzbocht, 4 december 2004</figcaption>
+</figure>
+</section>
+
+<section class="slide">
+<figure class="photo">
+  <img src="img/hugenholtzbocht-crash.jpg" alt="White BMW with a crushed front, people looking at the damage">
+  <span class="caption-space" aria-hidden="true">&nbsp;</span>
+</figure>
 </section>
 
 <section class="slide" data-scene="questions"></section>
