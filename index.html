@@ -13,14 +13,14 @@
     cursor: none;
   }
 
-  canvas {
+  #stage {
     position: fixed;
     inset: 0;
     width: 100vw;
     height: 100vh;
   }
 
-  canvas[hidden] {
+  #stage[hidden] {
     display: none;
   }
 
@@ -117,6 +117,94 @@
 
   .photo img {
     height: 70vh;
+  }
+
+  .pictures .photo img {
+    height: min(55vh, 25vw);
+  }
+
+  .techniques {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3vh 4vw;
+  }
+
+  .techniques .photo,
+  .drive-layouts .photo {
+    gap: 1vh;
+    font-size: min(2.2vw, 3.6vh);
+  }
+
+  .techniques svg {
+    width: min(37vh, 24vw);
+    height: min(37vh, 24vw);
+  }
+
+  .drive-layouts svg {
+    width: min(62vh, 40vw);
+    height: min(62vh, 40vw);
+  }
+
+  .car-front { fill: #4ab0ff; }
+  .wheel { fill: #111; }
+  .driven-wheel { fill: #ff8c1a; }
+
+  .grip-circle svg {
+    width: min(97vh, 70vw);
+    height: min(72vh, 52vw);
+    font-family: system-ui, sans-serif;
+  }
+
+  .grip-area { fill: rgba(95, 212, 122, 0.15); stroke: #5fd47a; stroke-width: 3; }
+  .grip-axis { fill: none; stroke: #888; stroke-width: 2; }
+  .grip-label { fill: #eee; font-size: 18px; text-anchor: middle; }
+  .grip-label.start { text-anchor: start; }
+  .grip-label.end, .slip-note.end { text-anchor: end; }
+  .grip-note { fill: #5fd47a; font-size: 16px; text-anchor: middle; }
+  .slip-note { fill: #ff5a36; font-size: 16px; }
+  .grip-force { stroke: #5fd47a; stroke-width: 6; }
+  .slip-force { stroke: #ff5a36; stroke-width: 6; }
+  .grip-addition { stroke: #ff5a36; stroke-width: 2; stroke-dasharray: 6 5; }
+  .grip-word { fill: #5fd47a; font-size: 26px; }
+  .slip-word { fill: #ff5a36; font-size: 26px; }
+
+  .weight-transfer {
+    display: flex;
+    gap: 3vw;
+  }
+
+  .weight-transfer .photo {
+    gap: 2vh;
+    font-size: min(2.2vw, 3.6vh);
+  }
+
+  .weight-transfer svg:not(.symbols) {
+    width: min(44vh, 17vw);
+    height: min(59vh, 23vw);
+    overflow: visible;
+  }
+
+  .weight-car { fill: #d9d9d9; stroke: #555; stroke-width: 2; }
+  .weight-window { fill: #335; }
+  .load-circle { fill: rgba(95, 212, 122, 0.3); stroke: #5fd47a; stroke-width: 3; }
+  .weight-shift { stroke: #ffcb6b; stroke-width: 8; }
+  .weight-centre { fill: #ffcb6b; }
+
+  .drift-line {
+    fill: none;
+    stroke: #ffcb6b;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+  }
+
+  .drift-trigger {
+    fill: #ff5a36;
+    stroke: #fff;
+    stroke-width: 1.5;
+  }
+
+  .msx-screen {
+    image-rendering: pixelated;
   }
 
   .caption-space {
@@ -222,6 +310,34 @@
       <ellipse cx="80" cy="48" rx="9" ry="6" fill="none" stroke="#e0b230" stroke-width="4" transform="rotate(20 80 48)"/>
       <circle cx="72" cy="53" r="4" fill="#e0b230"/>
     </symbol>
+    <symbol id="drift-corner" viewBox="0 0 200 200">
+      <path d="M140,200 V100 A60,60 0 0 0 80,40 H0" fill="none" stroke="#3a3a3a" stroke-width="48"/>
+      <path d="M164,200 V100 A84,84 0 0 0 80,16 H0 M116,200 V100 A36,36 0 0 0 80,64 H0" fill="none" stroke="#bbb" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="drift-car" viewBox="0 0 12 20" overflow="visible">
+      <polygon class="car-front" points="6,-6 10,-1.5 2,-1.5"/>
+      <rect x="0.5" y="0.5" width="11" height="19" rx="3" fill="#d9d9d9" stroke="#555"/>
+      <rect x="2" y="5" width="8" height="4" rx="1" fill="#335"/>
+      <rect x="2.5" y="14" width="7" height="3" rx="1" fill="#335"/>
+    </symbol>
+    <symbol id="hedge" viewBox="0 0 195 195">
+      <path d="M172,195 V100 A92,92 0 0 0 80,8 H0" fill="none" stroke="#1b5e2a" stroke-width="10"/>
+      <path d="M172,195 V100 A92,92 0 0 0 80,8 H0" fill="none" stroke="#2f8a3e" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 8"/>
+    </symbol>
+    <symbol id="fwd-car" viewBox="0 0 20 28">
+      <rect class="driven-wheel" x="1" y="6" width="4" height="6" rx="1"/>
+      <rect class="driven-wheel" x="15" y="6" width="4" height="6" rx="1"/>
+      <rect class="wheel" x="1" y="17" width="4" height="6" rx="1"/>
+      <rect class="wheel" x="15" y="17" width="4" height="6" rx="1"/>
+      <use href="#drift-car" x="4" y="4" width="12" height="20"/>
+    </symbol>
+    <symbol id="rwd-car" viewBox="0 0 20 28">
+      <rect class="wheel" x="1" y="6" width="4" height="6" rx="1"/>
+      <rect class="wheel" x="15" y="6" width="4" height="6" rx="1"/>
+      <rect class="driven-wheel" x="1" y="17" width="4" height="6" rx="1"/>
+      <rect class="driven-wheel" x="15" y="17" width="4" height="6" rx="1"/>
+      <use href="#drift-car" x="4" y="4" width="12" height="20"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -317,11 +433,294 @@
 </figure>
 </section>
 
+<section class="slide" lang="nl">
+<div class="pictures drive-layouts">
+  <figure class="photo">
+    <svg viewBox="0 0 195 195" role="img" aria-label="Voorwielaandrijving met te veel gas: de auto schuift rechtdoor en gaat met de neus de heg in">
+      <use href="#drift-corner"/>
+      <use href="#hedge"/>
+      <polyline class="drift-line" points="140.0,195.0 140.0,192.0 140.0,189.0 140.0,186.0 140.0,183.0 140.0,180.0 140.0,177.0 140.0,174.0 140.0,171.0 140.0,168.0 140.0,165.0 140.0,162.0 140.0,159.0 140.0,156.0 140.0,153.0 140.0,150.0 140.0,147.0 140.0,144.0 140.0,141.0 140.0,138.0 140.0,135.0 140.0,132.0 140.0,129.0 140.0,126.0 140.0,123.0 140.0,120.0 140.0,117.0 140.0,114.0 140.0,111.0 140.0,108.0 140.0,105.0 140.0,102.0 140.0,99.0 140.0,96.0 140.0,93.0 140.0,90.0 139.9,87.0 139.8,84.0 139.7,81.0 139.5,78.0 139.2,75.0 138.9,72.0 138.5,69.1 138.0,66.1 137.5,63.1 136.9,60.2 136.3,57.3 135.6,54.3 134.9,51.4 134.1,48.5 133.2,45.7 132.3,42.8 131.3,40.0 130.3,37.2 129.2,34.4 128.1,31.6 127.3,29.8"/>
+      <use href="#fwd-car" x="-10" y="-14" width="20" height="28" transform="translate(140.0 170.0) rotate(0)"/>
+      <use href="#fwd-car" x="-10" y="-14" width="20" height="28" transform="translate(140.0 115.0) rotate(0)"/>
+      <use href="#fwd-car" x="-10" y="-14" width="20" height="28" transform="translate(139.9 85.0) rotate(-6)"/>
+      <use href="#fwd-car" x="-10" y="-14" width="20" height="28" transform="translate(136.3 57.3) rotate(-18)"/>
+      <use href="#fwd-car" x="-10" y="-14" width="20" height="28" transform="translate(127.3 29.8) rotate(-29)"/>
+    </svg>
+    <figcaption>Voorwielaandrijving: onderstuur</figcaption>
+  </figure>
+  <figure class="photo">
+    <svg viewBox="0 0 195 195" role="img" aria-label="Achterwielaandrijving met te veel gas: de achterkant breekt uit en de auto gaat achterstevoren de heg in">
+      <use href="#drift-corner"/>
+      <use href="#hedge"/>
+      <polyline class="drift-line" points="140.0,195.0 140.0,192.0 140.0,189.0 140.0,186.0 140.0,183.0 140.0,180.0 140.0,177.0 140.0,174.0 140.0,171.0 140.0,168.0 140.0,165.0 140.0,162.0 140.0,159.0 140.0,156.0 140.0,153.0 140.0,150.0 140.0,147.0 140.0,144.0 140.0,141.0 140.0,138.0 140.0,135.0 140.0,132.0 140.0,129.0 140.0,126.0 140.0,123.0 140.0,120.0 140.0,117.0 140.0,114.0 140.0,111.0 140.0,108.0 140.0,105.0 140.0,102.0 140.0,99.0 139.9,96.0 139.7,93.0 139.4,90.0 139.0,87.1 138.4,84.1 137.7,81.2 136.8,78.3 135.8,75.5 134.8,72.7 133.7,69.9 132.5,67.1 131.4,64.3 130.3,61.6 129.1,58.8 128.0,56.0 126.8,53.2 125.7,50.5 124.5,47.7 123.3,45.0 122.1,42.2 120.9,39.5 119.7,36.7 118.5,34.0 117.2,31.2 116.8,30.3"/>
+      <use href="#rwd-car" x="-10" y="-14" width="20" height="28" transform="translate(140.0 170.0) rotate(0)"/>
+      <use href="#rwd-car" x="-10" y="-14" width="20" height="28" transform="translate(140.0 115.0) rotate(0)"/>
+      <use href="#rwd-car" x="-10" y="-14" width="20" height="28" transform="translate(138.6 85.1) rotate(-11)"/>
+      <use href="#rwd-car" x="-10" y="-14" width="20" height="28" transform="translate(128.4 56.9) rotate(-90)"/>
+      <use href="#rwd-car" x="-10" y="-14" width="20" height="28" transform="translate(116.8 30.3) rotate(-134)"/>
+    </svg>
+    <figcaption>Achterwielaandrijving: overstuur</figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="slide" lang="nl">
+<figure class="photo grip-circle">
+  <svg viewBox="-70 0 540 400" role="img" aria-label="Gripcirkel: een band heeft een vaste hoeveelheid grip voor remmen, gas geven en sturen samen. Al sturend aan de grens van de grip ook nog gas geven of remmen komt buiten de cirkel: de band gaat slippen.">
+    <defs>
+      <marker id="arrow-grip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 Z" fill="#5fd47a"/>
+      </marker>
+      <marker id="arrow-slip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 Z" fill="#ff5a36"/>
+      </marker>
+      <marker id="arrow-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 Z" fill="#888"/>
+      </marker>
+    </defs>
+    <circle class="grip-area" cx="200" cy="200" r="140"/>
+    <line class="grip-axis" x1="200" y1="370" x2="200" y2="30" marker-start="url(#arrow-axis)" marker-end="url(#arrow-axis)"/>
+    <line class="grip-axis" x1="20" y1="200" x2="380" y2="200" marker-start="url(#arrow-axis)" marker-end="url(#arrow-axis)"/>
+    <text class="grip-label" x="200" y="20">Gas</text>
+    <text class="grip-label" x="200" y="394">Remmen</text>
+    <text class="grip-label end" x="10" y="206">Links</text>
+    <text class="grip-label start" x="390" y="206">Rechts</text>
+    <line class="grip-addition" x1="81" y1="200" x2="81" y2="85"/>
+    <line class="grip-addition" x1="81" y1="200" x2="81" y2="315"/>
+    <line class="grip-force" x1="200" y1="200" x2="81" y2="200" marker-end="url(#arrow-grip)"/>
+    <line class="slip-force" x1="200" y1="200" x2="81" y2="85" marker-end="url(#arrow-slip)"/>
+    <line class="slip-force" x1="200" y1="200" x2="81" y2="315" marker-end="url(#arrow-slip)"/>
+    <text class="grip-note" x="140" y="224">sturen</text>
+    <text class="slip-note end" x="58" y="150">+ gas</text>
+    <text class="slip-note end" x="58" y="262">+ remmen</text>
+    <text class="grip-word" x="250" y="290">grip</text>
+    <text class="slip-word" x="40" y="62">slip</text>
+    <text class="slip-word" x="40" y="356">slip</text>
+  </svg>
+  <figcaption>Gripcirkel</figcaption>
+</figure>
+</section>
+
+<section class="slide" lang="nl">
+<div class="weight-transfer">
+  <figure class="photo">
+    <svg viewBox="0 0 200 270" role="img" aria-label="Constant rijden: het gewicht is gelijk verdeeld, alle vier de gripcirkels zijn even groot">
+      <polygon class="car-front" points="100,0 116,18 84,18"/>
+      <rect class="weight-car" x="62" y="24" width="76" height="222" rx="22"/>
+      <rect class="weight-window" x="72" y="104" width="56" height="20" rx="5"/>
+      <rect class="weight-window" x="75" y="212" width="50" height="14" rx="4"/>
+      <rect class="wheel" x="53" y="66" width="14" height="28" rx="3"/>
+      <rect class="wheel" x="133" y="66" width="14" height="28" rx="3"/>
+      <rect class="wheel" x="53" y="176" width="14" height="28" rx="3"/>
+      <rect class="wheel" x="133" y="176" width="14" height="28" rx="3"/>
+      <circle class="load-circle" cx="60" cy="80" r="26.0"/>
+      <circle class="load-circle" cx="140" cy="80" r="26.0"/>
+      <circle class="load-circle" cx="60" cy="190" r="26.0"/>
+      <circle class="load-circle" cx="140" cy="190" r="26.0"/>
+      <circle class="weight-centre" cx="100" cy="135" r="6"/>
+    </svg>
+    <figcaption>Constant</figcaption>
+  </figure>
+  <figure class="photo">
+    <svg viewBox="0 0 200 270" role="img" aria-label="Remmen: het gewicht gaat naar voren, de gripcirkels voor worden groter en achter kleiner">
+      <polygon class="car-front" points="100,0 116,18 84,18"/>
+      <rect class="weight-car" x="62" y="24" width="76" height="222" rx="22"/>
+      <rect class="weight-window" x="72" y="104" width="56" height="20" rx="5"/>
+      <rect class="weight-window" x="75" y="212" width="50" height="14" rx="4"/>
+      <rect class="wheel" x="53" y="66" width="14" height="28" rx="3"/>
+      <rect class="wheel" x="133" y="66" width="14" height="28" rx="3"/>
+      <rect class="wheel" x="53" y="176" width="14" height="28" rx="3"/>
+      <rect class="wheel" x="133" y="176" width="14" height="28" rx="3"/>
+      <circle class="load-circle" cx="60" cy="80" r="33.8"/>
+      <circle class="load-circle" cx="140" cy="80" r="33.8"/>
+      <circle class="load-circle" cx="60" cy="190" r="16.9"/>
+      <circle class="load-circle" cx="140" cy="190" r="16.9"/>
+      <line class="weight-shift" x1="100" y1="135" x2="100" y2="75" marker-end="url(#arrow-weight)"/>
+      <circle class="weight-centre" cx="100" cy="135" r="6"/>
+    </svg>
+    <figcaption>Remmen</figcaption>
+  </figure>
+  <figure class="photo">
+    <svg viewBox="0 0 200 270" role="img" aria-label="Gas geven: het gewicht gaat naar achteren, de gripcirkels achter worden groter en voor kleiner">
+      <polygon class="car-front" points="100,0 116,18 84,18"/>
+      <rect class="weight-car" x="62" y="24" width="76" height="222" rx="22"/>
+      <rect class="weight-window" x="72" y="104" width="56" height="20" rx="5"/>
+      <rect class="weight-window" x="75" y="212" width="50" height="14" rx="4"/>
+      <rect class="wheel" x="53" y="66" width="14" height="28" rx="3"/>
+      <rect class="wheel" x="133" y="66" width="14" height="28" rx="3"/>
+      <rect class="wheel" x="53" y="176" width="14" height="28" rx="3"/>
+      <rect class="wheel" x="133" y="176" width="14" height="28" rx="3"/>
+      <circle class="load-circle" cx="60" cy="80" r="19.5"/>
+      <circle class="load-circle" cx="140" cy="80" r="19.5"/>
+      <circle class="load-circle" cx="60" cy="190" r="32.5"/>
+      <circle class="load-circle" cx="140" cy="190" r="32.5"/>
+      <line class="weight-shift" x1="100" y1="135" x2="100" y2="195" marker-end="url(#arrow-weight)"/>
+      <circle class="weight-centre" cx="100" cy="135" r="6"/>
+    </svg>
+    <figcaption>Gas geven</figcaption>
+  </figure>
+  <figure class="photo">
+    <svg viewBox="0 0 200 270" role="img" aria-label="Bocht naar links: het gewicht gaat naar rechts, de gripcirkels rechts worden groter en links kleiner">
+      <polygon class="car-front" points="100,0 116,18 84,18"/>
+      <rect class="weight-car" x="62" y="24" width="76" height="222" rx="22"/>
+      <rect class="weight-window" x="72" y="104" width="56" height="20" rx="5"/>
+      <rect class="weight-window" x="75" y="212" width="50" height="14" rx="4"/>
+      <rect class="wheel" x="53" y="66" width="14" height="28" rx="3"/>
+      <rect class="wheel" x="133" y="66" width="14" height="28" rx="3"/>
+      <rect class="wheel" x="53" y="176" width="14" height="28" rx="3"/>
+      <rect class="wheel" x="133" y="176" width="14" height="28" rx="3"/>
+      <circle class="load-circle" cx="60" cy="80" r="18.2"/>
+      <circle class="load-circle" cx="140" cy="80" r="33.8"/>
+      <circle class="load-circle" cx="60" cy="190" r="18.2"/>
+      <circle class="load-circle" cx="140" cy="190" r="33.8"/>
+      <line class="weight-shift" x1="100" y1="135" x2="160" y2="135" marker-end="url(#arrow-weight)"/>
+      <circle class="weight-centre" cx="100" cy="135" r="6"/>
+    </svg>
+    <figcaption>Bocht naar links</figcaption>
+  </figure>
+  <svg class="symbols" aria-hidden="true">
+    <defs>
+      <marker id="arrow-weight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 Z" fill="#ffcb6b"/>
+      </marker>
+    </defs>
+  </svg>
+</div>
+</section>
+
+<section class="slide" lang="nl">
+<div class="techniques">
+  <figure class="photo">
+    <svg viewBox="0 5 190 190" role="img" aria-label="Gas geven: gas geven bij de apex laat de achterkant uitbreken">
+      <use href="#drift-corner"/>
+      <polyline class="drift-line" points="140.0,195.0 140.1,192.0 140.2,189.0 140.5,186.0 140.9,183.0 141.3,180.0 141.7,177.0 142.1,174.0 142.6,171.0 143.0,168.0 143.4,165.0 143.7,162.0 143.9,159.0 144.0,156.0 144.0,153.0 143.8,150.0 143.4,147.0 143.0,144.0 142.4,141.0 141.7,138.0 141.0,135.0 140.2,132.0 139.4,129.0 138.6,126.0 137.8,123.0 137.0,120.0 136.3,117.0 135.6,114.0 135.0,111.0 134.6,108.0 134.2,105.0 134.0,102.0 134.0,99.1 133.8,96.4 133.4,93.7 132.8,91.1 131.9,88.6 131.0,86.1 129.9,83.7 128.6,81.3 127.2,79.1 125.8,76.9 124.3,74.8 122.7,72.8 121.1,70.9 119.4,69.0 117.7,67.1 116.0,65.3 114.3,63.4 112.7,61.5 111.0,59.6 109.2,57.7 107.4,55.7 105.5,53.7 103.5,51.8 101.4,49.9 99.2,48.0 96.9,46.3 94.4,44.6 91.8,43.1 89.0,41.8 86.2,40.7 83.3,39.7 80.3,39.1 77.2,38.6 74.2,38.2 71.2,38.0 68.2,38.0 65.2,38.0 62.2,38.1 59.2,38.1 56.2,38.2 53.2,38.3 50.2,38.4 47.2,38.5 44.2,38.7 41.2,38.8 38.2,39.0 35.2,39.1 32.2,39.2 29.2,39.4 26.2,39.5 23.2,39.6 20.2,39.7 17.2,39.8 14.2,39.9 11.2,40.0 8.2,40.0"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.30" transform="translate(142.7 170.0) rotate(0)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.42" transform="translate(135.8 115.0) rotate(0)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.53" transform="translate(129.5 82.9) rotate(-19)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.65" transform="translate(112.7 61.5) rotate(-76)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.77" transform="translate(89.0 41.8) rotate(-125)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.88" transform="translate(54.2 38.3) rotate(-128)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="1.00" transform="translate(19.2 39.8) rotate(-104)"/>
+      <circle class="drift-trigger" cx="123.2" cy="73.5" r="5"/>
+    </svg>
+    <figcaption>Gas geven</figcaption>
+  </figure>
+  <figure class="photo">
+    <svg viewBox="0 5 190 190" role="img" aria-label="Koppeling laten schieten: bij het insturen de koppeling laten schieten breekt de achterwielen los">
+      <use href="#drift-corner"/>
+      <polyline class="drift-line" points="140.0,195.0 140.1,192.0 140.2,189.0 140.5,186.0 140.9,183.0 141.3,180.0 141.7,177.0 142.1,174.0 142.6,171.0 143.0,168.0 143.4,165.0 143.7,162.0 143.9,159.0 144.0,156.0 144.0,153.0 144.0,150.0 143.9,147.0 143.8,144.0 143.7,141.0 143.5,138.0 143.4,135.0 143.2,132.0 143.1,129.0 142.9,126.0 142.8,123.0 142.6,120.0 142.5,117.0 142.3,114.0 142.2,111.0 142.1,108.0 142.0,105.0 142.0,102.0 142.0,99.0 141.8,95.9 141.3,92.8 140.6,89.8 139.7,86.9 138.6,84.0 137.3,81.2 135.9,78.5 134.3,76.0 132.6,73.5 130.8,71.1 128.9,68.9 126.9,66.7 124.9,64.7 122.8,62.7 120.6,60.9 118.5,59.0 116.3,57.3 114.1,55.6 111.8,53.9 109.5,52.4 107.1,50.9 104.6,49.6 102.1,48.3 99.5,47.2 96.9,46.2 94.2,45.4 91.5,44.6 88.7,44.0 85.9,43.5 83.1,43.1 80.2,42.9 77.2,42.8 74.2,42.6 71.2,42.5 68.2,42.3 65.2,42.2 62.2,42.0 59.2,41.8 56.2,41.7 53.2,41.5 50.2,41.4 47.2,41.2 44.2,41.1 41.2,40.9 38.2,40.8 35.2,40.7 32.2,40.6 29.2,40.5 26.2,40.4 23.2,40.3 20.2,40.2 17.2,40.1 14.2,40.1 11.2,40.0 8.2,40.0"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.30" transform="translate(142.7 170.0) rotate(0)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.42" transform="translate(142.4 115.0) rotate(0)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.53" transform="translate(136.9 80.3) rotate(-42)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.65" transform="translate(116.3 57.3) rotate(-94)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.77" transform="translate(88.7 44.0) rotate(-122)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.88" transform="translate(54.2 41.6) rotate(-128)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="1.00" transform="translate(19.2 40.2) rotate(-104)"/>
+      <circle class="drift-trigger" cx="141.6" cy="94.9" r="5"/>
+    </svg>
+    <figcaption>Koppeling laten schieten</figcaption>
+  </figure>
+  <figure class="photo">
+    <svg viewBox="0 5 190 190" role="img" aria-label="Handrem: aan de handrem trekken bij het insturen blokkeert de achterwielen">
+      <use href="#drift-corner"/>
+      <polyline class="drift-line" points="140.0,195.0 140.1,192.0 140.2,189.0 140.5,186.0 140.9,183.0 141.3,180.0 141.7,177.0 142.1,174.0 142.6,171.0 143.0,168.0 143.4,165.0 143.7,162.0 143.9,159.0 144.0,156.0 144.0,153.0 144.0,150.0 144.0,147.0 144.0,144.0 144.0,141.0 144.0,138.0 144.0,135.0 144.0,132.0 144.0,129.0 144.0,126.0 144.0,123.0 144.0,120.0 144.0,117.0 144.0,114.0 144.0,111.0 144.0,108.0 144.0,105.0 144.0,102.0 144.0,98.9 143.8,95.7 143.4,92.6 142.8,89.4 142.0,86.4 140.9,83.4 139.8,80.4 138.4,77.6 136.9,74.8 135.3,72.1 133.6,69.6 131.7,67.1 129.8,64.7 127.7,62.4 125.6,60.3 123.4,58.2 121.2,56.2 118.9,54.2 116.5,52.4 114.1,50.6 111.6,49.0 109.0,47.5 106.3,46.1 103.6,44.8 100.8,43.7 98.0,42.8 95.1,41.9 92.2,41.2 89.2,40.7 86.2,40.3 83.2,40.1 80.2,40.0 77.2,40.0 74.2,40.0 71.2,40.0 68.2,40.0 65.2,40.0 62.2,40.0 59.2,40.0 56.2,40.0 53.2,40.0 50.2,40.0 47.2,40.0 44.2,40.0 41.2,40.0 38.2,40.0 35.2,40.0 32.2,40.0 29.2,40.0 26.2,40.0 23.2,40.0 20.2,40.0 17.2,40.0 14.2,40.0 11.2,40.0 8.2,40.0"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.30" transform="translate(142.7 170.0) rotate(0)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.42" transform="translate(144.0 115.0) rotate(0)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.53" transform="translate(139.3 79.5) rotate(-79)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.65" transform="translate(118.9 54.2) rotate(-97)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.77" transform="translate(89.2 40.7) rotate(-124)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.88" transform="translate(54.2 40.0) rotate(-126)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="1.00" transform="translate(19.2 40.0) rotate(-106)"/>
+      <circle class="drift-trigger" cx="144.0" cy="103.0" r="5"/>
+    </svg>
+    <figcaption>Handrem</figcaption>
+  </figure>
+  <figure class="photo">
+    <svg viewBox="0 5 190 190" role="img" aria-label="Scandinavische flick: eerst een schijnbeweging van de bocht af, dan de bocht in gooien">
+      <use href="#drift-corner"/>
+      <polyline class="drift-line" points="140.0,195.0 140.0,192.0 140.1,189.0 140.3,186.0 140.4,183.0 140.6,180.0 140.9,177.0 141.1,174.0 141.3,171.0 141.5,168.0 141.7,165.0 141.8,162.0 141.9,159.0 142.0,156.0 142.1,153.0 142.7,150.0 143.6,147.0 144.8,144.0 146.2,141.0 147.7,138.0 149.3,135.0 150.7,132.0 152.0,129.0 153.1,126.0 153.8,123.0 154.0,120.0 153.8,117.0 153.1,114.0 152.0,111.0 150.7,108.0 149.3,105.0 147.7,102.0 146.2,98.9 144.7,95.7 143.2,92.6 141.8,89.6 140.7,86.6 139.8,83.7 138.8,80.7 137.6,77.9 136.1,75.2 134.5,72.6 132.6,70.1 130.7,67.8 128.6,65.6 126.4,63.5 124.1,61.6 121.7,59.8 119.3,58.1 116.9,56.6 114.5,55.1 112.0,53.6 109.5,52.3 107.1,51.0 104.6,49.7 102.0,48.5 99.4,47.4 96.8,46.5 94.1,45.6 91.4,44.9 88.7,44.3 85.9,43.8 83.1,43.5 80.2,43.2 77.2,43.1 74.2,42.9 71.2,42.8 68.2,42.6 65.2,42.5 62.2,42.3 59.2,42.1 56.2,41.9 53.2,41.8 50.2,41.6 47.2,41.4 44.2,41.3 41.2,41.1 38.2,41.0 35.2,40.8 32.2,40.7 29.2,40.5 26.2,40.4 23.2,40.3 20.2,40.2 17.2,40.1 14.2,40.1 11.2,40.0 8.2,40.0"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.30" transform="translate(141.4 170.0) rotate(0)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.42" transform="translate(153.3 115.0) rotate(14)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.53" transform="translate(138.4 79.8) rotate(-64)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.65" transform="translate(116.9 56.6) rotate(-98)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.77" transform="translate(88.7 44.3) rotate(-123)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.88" transform="translate(54.2 41.8) rotate(-128)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="1.00" transform="translate(19.2 40.2) rotate(-104)"/>
+      <circle class="drift-trigger" cx="152.8" cy="113.0" r="5"/>
+    </svg>
+    <figcaption>Scandinavische flick</figcaption>
+  </figure>
+  <figure class="photo">
+    <svg viewBox="0 5 190 190" role="img" aria-label="Remdrift: remmend de bocht in ontlast de achterkant">
+      <use href="#drift-corner"/>
+      <polyline class="drift-line" points="140.0,195.0 140.1,192.0 140.2,189.0 140.5,186.0 140.9,183.0 141.3,180.0 141.7,177.0 142.1,174.0 142.6,171.0 143.0,168.0 143.4,165.0 143.7,162.0 143.9,159.0 144.0,156.0 144.0,153.0 143.9,150.0 143.8,147.0 143.6,144.0 143.4,141.0 143.1,138.0 142.8,135.0 142.5,132.0 142.2,129.0 141.8,126.0 141.5,123.0 141.2,120.0 140.9,117.0 140.6,114.0 140.4,111.0 140.2,108.0 140.1,105.0 140.0,102.0 140.0,99.0 139.8,96.0 139.4,93.0 138.8,90.1 138.0,87.2 137.1,84.4 136.0,81.7 134.7,79.0 133.3,76.4 131.7,73.9 130.1,71.5 128.3,69.2 126.5,67.0 124.6,64.9 122.6,62.9 120.5,61.0 118.4,59.1 116.3,57.3 114.1,55.6 111.8,53.9 109.5,52.4 107.1,50.9 104.6,49.6 102.1,48.3 99.5,47.2 96.9,46.2 94.2,45.4 91.5,44.6 88.7,44.0 85.9,43.5 83.1,43.1 80.2,42.9 77.2,42.8 74.2,42.6 71.2,42.5 68.2,42.3 65.2,42.2 62.2,42.0 59.2,41.8 56.2,41.7 53.2,41.5 50.2,41.4 47.2,41.2 44.2,41.1 41.2,40.9 38.2,40.8 35.2,40.7 32.2,40.6 29.2,40.5 26.2,40.4 23.2,40.3 20.2,40.2 17.2,40.1 14.2,40.1 11.2,40.0 8.2,40.0"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.30" transform="translate(142.7 170.0) rotate(0)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.42" transform="translate(140.7 115.0) rotate(0)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.53" transform="translate(135.6 80.8) rotate(-42)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.65" transform="translate(116.3 57.3) rotate(-91)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.77" transform="translate(88.7 44.0) rotate(-120)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.88" transform="translate(54.2 41.6) rotate(-126)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="1.00" transform="translate(19.2 40.2) rotate(-104)"/>
+      <circle class="drift-trigger" cx="141.7" cy="125.0" r="5"/>
+    </svg>
+    <figcaption>Remdrift</figcaption>
+  </figure>
+  <figure class="photo">
+    <svg viewBox="0 5 190 190" role="img" aria-label="Lastwissel: halverwege de bocht het gas loslaten verplaatst het gewicht naar voren">
+      <use href="#drift-corner"/>
+      <polyline class="drift-line" points="140.0,195.0 140.1,192.0 140.2,189.0 140.5,186.0 140.9,183.0 141.3,180.0 141.7,177.0 142.1,174.0 142.6,171.0 143.0,168.0 143.4,165.0 143.7,162.0 143.9,159.0 144.0,156.0 144.0,153.0 143.9,150.0 143.7,147.0 143.4,144.0 143.0,141.0 142.6,138.0 142.2,135.0 141.7,132.0 141.2,129.0 140.8,126.0 140.3,123.0 139.8,120.0 139.4,117.0 139.0,114.0 138.6,111.0 138.3,108.0 138.1,105.0 138.0,102.0 138.0,99.0 137.8,96.1 137.4,93.3 136.9,90.4 136.1,87.7 135.2,84.9 134.1,82.3 132.8,79.7 131.5,77.2 130.0,74.8 128.4,72.5 126.7,70.3 124.9,68.2 123.0,66.2 121.1,64.2 119.1,62.3 117.1,60.5 115.0,58.8 112.9,57.1 110.7,55.5 108.4,54.0 106.1,52.6 103.8,51.3 101.3,50.1 98.9,49.0 96.3,48.0 93.7,47.1 91.1,46.3 88.4,45.6 85.7,45.1 83.0,44.7 80.2,44.4 77.2,44.2 74.2,43.9 71.2,43.7 68.2,43.5 65.2,43.2 62.2,43.0 59.2,42.8 56.2,42.5 53.2,42.3 50.2,42.1 47.2,41.8 44.2,41.6 41.2,41.4 38.2,41.2 35.2,41.0 32.2,40.9 29.2,40.7 26.2,40.5 23.2,40.4 20.2,40.3 17.2,40.2 14.2,40.1 11.2,40.0 8.2,40.0"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.30" transform="translate(142.7 170.0) rotate(0)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.42" transform="translate(139.1 115.0) rotate(0)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.53" transform="translate(133.7 81.4) rotate(-20)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.65" transform="translate(115.0 58.8) rotate(-87)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.77" transform="translate(88.4 45.6) rotate(-117)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="0.88" transform="translate(54.2 42.4) rotate(-122)"/>
+      <use href="#drift-car" x="-8" y="-13" width="16" height="26" opacity="1.00" transform="translate(19.2 40.2) rotate(-101)"/>
+      <circle class="drift-trigger" cx="134.8" cy="84.0" r="5"/>
+    </svg>
+    <figcaption>Lastwissel</figcaption>
+  </figure>
+</div>
+</section>
+
 <section class="slide">
 <figure class="photo">
   <img src="img/hugenholtzbocht-crash.jpg" alt="White BMW with a crushed front, people looking at the damage">
   <span class="caption-space" aria-hidden="true">&nbsp;</span>
 </figure>
+</section>
+
+<section class="slide">
+<div class="pictures">
+  <figure class="photo">
+    <img src="img/goldstar-msx.jpg" alt="Grey Goldstar FC-200 MSX computer">
+    <figcaption>Goldstar MSX 1</figcaption>
+  </figure>
+  <figure class="photo">
+    <img src="img/sony-hitbit-201.jpg" alt="White Sony HitBit HB-201P MSX computer">
+    <figcaption>Sony HitBit 201P MSX 1</figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="slide">
+<canvas class="msx-screen" role="img" aria-label="MSX BASIC listing of missile guidance in a Star Trek play-by-mail game"></canvas>
+<pre class="msx-listing" hidden>list 1370-1480
+1370 FORM=1TONM:IFMF(M)&lt;1THEN1480
+1380 T=MT(M):DX=SX(T)-MX(M):DY=SY(T)-MY(M):D=SQR(DX*DX+DY*DY)
+1390 IFDX=0THENB=PI/2*SGN(DY)ELSEB=ATN(DY/DX):IFDX&lt;0THENB=B+PI
+1400 B=B+(RND(1)-.5)*SN*D/SR:E=B-MH(M):E=E-INT((E+PI)/(2*PI))*2*PI
+1410 IFABS(E)&gt;TRTHENE=SGN(E)*TR
+1420 MH(M)=MH(M)+E:C=COS(MH(M)):S=SIN(MH(M))
+1430 VX(M)=VX(M)*DG+C*TH:VY(M)=VY(M)*DG+S*TH:MF(M)=MF(M)-1
+1440 MX(M)=MX(M)+VX(M):MY(M)=MY(M)+VY(M):IFD&gt;BRTHEN1480
+1450 H=INT(WH*(1-D/BR)^2):SH(T)=SH(T)-H:MF(M)=0
+1460 IFSH(T)&lt;0THENHU(T)=HU(T)+SH(T):SH(T)=0
+1470 GOSUB2100:IFHU(T)&lt;1THENGOSUB2200
+1480 NEXTM
+Ok
+█
+color  auto   goto   list   run</pre>
 </section>
 
 <section class="slide" data-scene="questions"></section>
@@ -807,6 +1206,91 @@
     setup();
     startAtHash();
   });
+</script>
+<script>
+  const MSX_FONT_FIRST_CODE = 32;
+  const MSX_FONT =
+    "0000000000000000202020200000200050505000000000005050f850f85050002078a07028f02000c0c810204098180040a040a8909860001020400000000000" +
+    "1020404040201000402010101020400020a8702070a82000002020f8202000000000000000202040000000780000000000000000006060000000081020408000" +
+    "708898a8c88870002060a0202020f800708808106080f800708808300888700010305090f8101000f880e0100810e000304080f088887000f888102020202000" +
+    "7088887088887000708888780810600000002000002000000000200000202040183060c0603018000000f800f8000000c06030183060c0007088081020002000" +
+    "70880868a8a8700020508888f8888800f04848704848f0003048808080483000e05048484850e000f88080f08080f800f88080f080808000708880b888887000" +
+    "888888f888888800702020202020700038101010909060008890a0c0a0908800808080808080f80088d8a8a88888880088c8c8a8989888007088888888887000" +
+    "f08888f08080800070888888a8906800f08888f0a09088007088807008887000f82020202020200088888888888870008888888850502000888888a8a8d88800" +
+    "88885020508888008888887020202000f80810204080f8007040404040407000000080402010080070101010101070002050880000000000000000000000f800" +
+    "402010000000000000007008788878008080b0c888c8b0000000708880887000080868988898680000007088f8807000102820f8202020000000689898680870" +
+    "8080f0888888880020006020202070001000301010109060404048506050480060202020202070000000d0a8a8a8a8000000b0c8888888000000708888887000" +
+    "0000b0c8c8b0808000006898986808080000b0c88080800000007880f008f0004040f0404048300000009090909068000000888888502000000088a8a8a85000" +
+    "000088502050880000008888986808700000f8102040f80018202040202018002020200020202000c02020102020c00040a8100000000000";
+  const MSX_CURSOR = "█";
+  const MSX_COLUMNS = 37;
+  const MSX_GLYPH_WIDTH = 6;
+  const MSX_GLYPH_HEIGHT = 8;
+  const MSX_SCREEN_WIDTH = 272;
+  const MSX_SCREEN_HEIGHT = 208;
+  const MSX_TEXT_LEFT = 28;
+  const MSX_TEXT_TOP = 8;
+  const MSX_BACKGROUND = "#5455ed";
+  const MSX_FOREGROUND = "#fff";
+  const MSX_MAX_HEIGHT_SHARE = 0.78;
+  const MSX_MAX_WIDTH_SHARE = 0.8;
+
+  function msxGlyphRows(char) {
+    const start = (char.charCodeAt(0) - MSX_FONT_FIRST_CODE) * MSX_GLYPH_HEIGHT * 2;
+    const hex = MSX_FONT.slice(start, start + MSX_GLYPH_HEIGHT * 2);
+    return hex.match(/../g).map((byte) => parseInt(byte, 16));
+  }
+
+  function drawMsxGlyph(context, char, x, y) {
+    msxGlyphRows(char).forEach((bits, row) => {
+      for (let column = 0; column < MSX_GLYPH_WIDTH; column++) {
+        if (bits & (0x80 >> column)) context.fillRect(x + column, y + row, 1, 1);
+      }
+    });
+  }
+
+  function drawMsxCell(context, char, x, y) {
+    if (char === MSX_CURSOR) {
+      context.fillRect(x, y, MSX_GLYPH_WIDTH, MSX_GLYPH_HEIGHT);
+    } else {
+      drawMsxGlyph(context, char, x, y);
+    }
+  }
+
+  function msxScreenRows(text) {
+    const wrapAtColumns = new RegExp(`.{1,${MSX_COLUMNS}}`, "g");
+    return text.split("\n").flatMap((line) => line.match(wrapAtColumns) ?? [""]);
+  }
+
+  function drawMsxScreen(screen, text) {
+    screen.width = MSX_SCREEN_WIDTH;
+    screen.height = MSX_SCREEN_HEIGHT;
+    const context = screen.getContext("2d");
+    context.fillStyle = MSX_BACKGROUND;
+    context.fillRect(0, 0, MSX_SCREEN_WIDTH, MSX_SCREEN_HEIGHT);
+    context.fillStyle = MSX_FOREGROUND;
+    msxScreenRows(text).forEach((row, rowIndex) => {
+      [...row].forEach((char, column) => {
+        drawMsxCell(context, char, MSX_TEXT_LEFT + column * MSX_GLYPH_WIDTH, MSX_TEXT_TOP + rowIndex * MSX_GLYPH_HEIGHT);
+      });
+    });
+  }
+
+  // A whole number of device pixels per MSX pixel keeps every pixel the same size.
+  function fitMsxScreen(screen) {
+    const fit = Math.min(
+      (innerHeight * MSX_MAX_HEIGHT_SHARE) / MSX_SCREEN_HEIGHT,
+      (innerWidth * MSX_MAX_WIDTH_SHARE) / MSX_SCREEN_WIDTH,
+    );
+    const devicePixels = Math.max(1, Math.floor(fit * devicePixelRatio));
+    screen.style.width = `${(MSX_SCREEN_WIDTH * devicePixels) / devicePixelRatio}px`;
+    screen.style.height = `${(MSX_SCREEN_HEIGHT * devicePixels) / devicePixelRatio}px`;
+  }
+
+  const msxScreen = document.querySelector(".msx-screen");
+  drawMsxScreen(msxScreen, document.querySelector(".msx-listing").textContent);
+  fitMsxScreen(msxScreen);
+  addEventListener("resize", () => fitMsxScreen(msxScreen));
 </script>
 </body>
 </html>
