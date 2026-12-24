@@ -13,6 +13,10 @@
     cursor: none;
   }
 
+  html.pointer-moving, html.pointer-moving body {
+    cursor: auto;
+  }
+
   #stage {
     position: fixed;
     inset: 0;
@@ -1230,6 +1234,7 @@ color  auto   goto   list   run</pre>
   const SNOW_COLOR = "rgba(255, 255, 255, 0.85)";
   const SLIDE_TRANSITION_SECONDS = 0.4;
   const SLIDE_DRIFT_PX = 50;
+  const CURSOR_HIDE_SECONDS = 2;
 
   const canvas = document.getElementById("stage");
   const context = canvas.getContext("2d");
@@ -1668,6 +1673,17 @@ color  auto   goto   list   run</pre>
     enterScene(sceneOf(currentSlide));
   }
 
+  let cursorTimer;
+
+  function showCursorBriefly() {
+    document.documentElement.classList.add("pointer-moving");
+    clearTimeout(cursorTimer);
+    cursorTimer = setTimeout(
+      () => document.documentElement.classList.remove("pointer-moving"),
+      CURSOR_HIDE_SECONDS * 1000,
+    );
+  }
+
   function keepScreenAwake() {
     if (document.visibilityState === "visible") {
       // Without a wake lock the slides still work; only the screensaver may start.
@@ -1681,6 +1697,7 @@ color  auto   goto   list   run</pre>
   addEventListener("resize", resize);
   addEventListener("hashchange", () => showSlide(slideFromHash()));
   document.addEventListener("keydown", navigate);
+  document.addEventListener("mousemove", showCursorBriefly);
   document.addEventListener("click", () => document.documentElement.requestFullscreen());
   document.fonts.ready.then(() => {
     setup();
