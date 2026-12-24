@@ -211,6 +211,13 @@
     visibility: hidden;
   }
 
+  .photo .quiz-code {
+    height: 60vh;
+    padding: 4vh;
+    background: white;
+    image-rendering: pixelated;
+  }
+
   .study {
     --risk: #ff5a36;
     --safe: #5fd47a;
@@ -1183,6 +1190,13 @@ color  auto   goto   list   run</pre>
 <section class="slide" data-scene="questions"></section>
 <section class="slide" data-scene="thanks"></section>
 
+<section class="slide" lang="nl">
+<figure class="photo">
+  <img class="quiz-code" src="img/quiz-qr.png" alt="QR-code naar de quiz">
+  <figcaption>Doe mee met de quiz!</figcaption>
+</figure>
+</section>
+
 <script>
   const WALK_IN_TEXTS = [
     [line("Sebastiaan Megens")],
@@ -1654,7 +1668,16 @@ color  auto   goto   list   run</pre>
     enterScene(sceneOf(currentSlide));
   }
 
+  function keepScreenAwake() {
+    if (document.visibilityState === "visible") {
+      // Without a wake lock the slides still work; only the screensaver may start.
+      navigator.wakeLock?.request("screen").catch(() => {});
+    }
+  }
+
   applySlideTransitionSettings();
+  keepScreenAwake();
+  document.addEventListener("visibilitychange", keepScreenAwake);
   addEventListener("resize", resize);
   addEventListener("hashchange", () => showSlide(slideFromHash()));
   document.addEventListener("keydown", navigate);

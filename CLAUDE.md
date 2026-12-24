@@ -27,6 +27,7 @@ Full-screen presentation in one static page (`index.html`, with images in `img/`
 23. If the trend continues: newly published CVEs per year as solid bars, 2017–2025 measured (NVD) and 2026 from FIRST's mid-year projection (~66K), then 2027–2030 as dashed bars with the 2021–2026 growth (+24.6% a year) continued, up to 159K in 2030; below it the Forrester and Kaspersky predictions for 2027 about AI-generated and unreviewed code.
 24. Questions: a still, dotted "Ask Me Anything" with slow snow falling in front of it and piling up from the bottom, shown while the audience asks other questions.
 25. Thanks: a big dotted "THX!" with colourful particle fireworks behind it.
+26. Quiz: QR code `img/quiz-qr.png` on a white border, captioned "Doe mee met de quiz!".
 
 Slides change with a short crossfade that drifts 50 px in the navigation direction (except walk-in → title, which only morphs); the decorations stay still.
 
@@ -35,6 +36,7 @@ Every slide has the same Christmas decorations in the corners: holly (top left),
 - Open `index.html` in Firefox, click once (or press F11) for full screen.
 - Next slide: Space, Enter or right arrow. Previous: left arrow or Backspace.
 - Go to a slide directly with its number in the URL, e.g. `index.html#4`. The number follows navigation, so a reload stays on the same slide.
+- While the page is visible, it keeps the screensaver off (Screen Wake Lock).
 - Texts and timing: the constants at the top of the script in `index.html`.
 - Decisions: [decisions.md](decisions.md)
 
